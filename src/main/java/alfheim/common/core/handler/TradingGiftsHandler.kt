@@ -50,9 +50,8 @@ object TradingGiftsHandler {
 		
 		arrayOf(TAG_ALFHEIM, TAG_MIDGARD).forEach { tag ->
 			applyToPerWorldGiftsList(tag) {
-				repeat(tagCount()) {
-					val giftTag = tagList[it] as NBTTagCompound
-					val gift = Gift.readFromNBT(giftTag)
+				tagList.forEach { giftTag ->
+					val gift = Gift.readFromNBT(giftTag as NBTTagCompound)
 					--gift.lifespan
 					gift.writeToNBT(giftTag)
 				}
@@ -72,18 +71,13 @@ object TradingGiftsHandler {
 				if (portals.isEmpty()) return
 				
 				applyToPerWorldGiftsList(TAG_ALFHEIM) {
-					val toRemove = ArrayList<Int>()
-					
-					repeat(tagCount()) {
-						val giftTag = tagList[it] as NBTTagCompound
-						val gift = Gift.readFromNBT(giftTag)
-						if (gift.lifespan > 0) return@repeat
-						
-						portals.random(world.rand)?.spawnItem(gift.stack)
-						toRemove.add(it)
+					tagList.iterator().onEach { giftTag ->
+						val gift = Gift.readFromNBT(giftTag as NBTTagCompound)
+						if (gift.lifespan > 0) return@onEach
+
+						portals.random(world.rand)?.spawnItem(gift.stack) ?: return@onEach
+						remove()
 					}
-					
-					toRemove.forEach(tagList::removeAt)
 				}
 			}
 			
@@ -92,18 +86,13 @@ object TradingGiftsHandler {
 				if (portals.isEmpty()) return
 				
 				applyToPerWorldGiftsList(TAG_MIDGARD) {
-					val toRemove = ArrayList<Int>()
-					
-					repeat(tagCount()) {
-						val giftTag = tagList[it] as NBTTagCompound
-						val gift = Gift.readFromNBT(giftTag)
-						if (gift.lifespan > 0) return@repeat
-						
-						portals.random(world.rand)?.spawnItem(gift.stack)
-						toRemove.add(it)
+					tagList.iterator().onEach { giftTag ->
+						val gift = Gift.readFromNBT(giftTag as NBTTagCompound)
+						if (gift.lifespan > 0) return@onEach
+
+						portals.random(world.rand)?.spawnItem(gift.stack) ?: return@onEach
+						remove()
 					}
-					
-					toRemove.forEach(tagList::removeAt)
 				}
 			}
 			

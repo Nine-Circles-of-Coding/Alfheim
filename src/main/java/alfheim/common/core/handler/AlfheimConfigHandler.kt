@@ -108,6 +108,8 @@ object AlfheimConfigHandler: ASJConfigHandler() {
 	var elementalSlimeBiomeBlackList = intArrayOf(8, 9, 14, 15)
 	var voidCreeperRates = intArrayOf(4, 1, 3)
 	var voidCreeperBiomeBlackList = intArrayOf(8, 9, 14, 15)
+	var watcherRates = intArrayOf(10, 2, 3)
+	var watcherBiomeBlackList = intArrayOf(9)
 	
 	// TEMPERATURE
 	var biomesCold = intArrayOf()
@@ -172,6 +174,7 @@ object AlfheimConfigHandler: ASJConfigHandler() {
 	var floatingIslandPathfinder = true
 	var floatingIslandSyncedDataInitLimit = 31
 	var floodLightQuality = 10
+	var flowerGenDimBlacklist = intArrayOf(dimensionIDNiflheim, dimensionIDDomains, dimensionIDHelheim, -1, 1)
 	var hotControls = 2
 	var imPatheticWeakAndScaredDontTouchMyWorlds = false
 	var interactEventChecks = false
@@ -357,6 +360,8 @@ object AlfheimConfigHandler: ASJConfigHandler() {
 		elementalSlimeBiomeBlackList = loadProp(CATEGORY_ENTITIES, "elementalSlimeBiomeBlackList", elementalSlimeBiomeBlackList, true, "Biome blacklist for Elemental Slimes", false)
 		voidCreeperRates = loadProp(CATEGORY_ENTITIES, "voidCreeperRates", voidCreeperRates, true, "Manaseal Creeper spawn weight (chance), min and max group count")
 		voidCreeperBiomeBlackList = loadProp(CATEGORY_ENTITIES, "voidCreeperBiomeBlackList", voidCreeperBiomeBlackList, true, "Biome blacklist for Manaseal Creepers", false)
+		watcherRates = loadProp(CATEGORY_ENTITIES, "watcherRates", watcherRates, true, "Watcher spawn weight (chance), min and max group count")
+		watcherBiomeBlackList = loadProp(CATEGORY_ENTITIES, "watcherBiomeBlackList", watcherBiomeBlackList, true, "Biome blacklist for Watchers", false)
 		
 		vikingSpawn = loadProp(CATEGORY_ENTITIES_N, "vikingSpawn", vikingSpawn, true, "Frozen Vikings max count per player, min and max group count")
 		
@@ -403,7 +408,7 @@ object AlfheimConfigHandler: ASJConfigHandler() {
 		triquetrumMaxVolume = loadProp(CATEGORY_BALANCE, "triquetrumMaxVolume", triquetrumMaxVolume, false, "Change this to limit triquetrum volume of operation")
 		triquetrumTiles = loadProp(CATEGORY_BALANCE, "triquetrumTiles", triquetrumTiles, false, "Set this to false to forbid triquetrum to move tiles")
 		uberBlaster = loadProp(CATEGORY_BALANCE, "uberBlaster", uberBlaster, false, "Set this to false to nerf blasters")
-		yggdrasilFruitMinSpawnDelay = loadProp(CATEGORY_BALANCE, "yggdrasilFruitMinSpawnDelay", yggdrasilFruitMinSpawnDelay, false, "Minimal delay from yggdrasil fruit to appear (max delay will be x3 more)")
+		yggdrasilFruitMinSpawnDelay = loadProp(CATEGORY_BALANCE, "yggdrasilFruitMinSpawnDelay", yggdrasilFruitMinSpawnDelay, false, "Minimal delay from yggdrasil fruit to appear (max delay will be x3 more)", 20 * 60 * 60)
 		
 		alfheimSleepExtraCheck = loadProp(CATEGORY_GENERAL, "alfheimSleepExtraCheck", alfheimSleepExtraCheck, false, "Set this to false if you are skipping whole day while sleeping")
 		authTimeout = loadProp(CATEGORY_GENERAL, "authTimeout", authTimeout, false, "Time limit for client to send authentication credentials", 100, 600)
@@ -422,6 +427,7 @@ object AlfheimConfigHandler: ASJConfigHandler() {
 		floatingIslandPathfinder = loadProp(CATEGORY_GENERAL, "floatingIslandPathfinder", floatingIslandPathfinder, false, "Set this to false to disable entity's pathfinding on floating islands. This will make them stand still on islands, but will also lower the server load")
 		floatingIslandSyncedDataInitLimit = loadProp(CATEGORY_GENERAL, "floatingIslandSyncedDataInitLimit", floatingIslandSyncedDataInitLimit, false, "Increase that limit ONLY if you have mods that extend DataWatcher IDs and want really large floating island")
 		floodLightQuality = loadProp(CATEGORY_GENERAL, "floodLightQuality", floodLightQuality, false, "Determines floodlight raycasting steps (lower values - more quality and CPU load). Must be an integer divisor of 360", 1, 120)
+		flowerGenDimBlacklist = loadProp(CATEGORY_GENERAL, "flowerGenDimBlacklist", flowerGenDimBlacklist, false, "Dimension blacklist for Botania flower and mushroom generation", false)
 		hotControls = loadProp(CATEGORY_GENERAL, "hotControls", hotControls, false, "High overheat value would mess your controls if set to 2, only on Hard difficulty if set to 1, would not mess completely if set to 0", 0, 2)
 		imPatheticWeakAndScaredDontTouchMyWorlds = loadProp(CATEGORY_GENERAL, "imPatheticWeakAndScaredDontTouchMyWorlds", imPatheticWeakAndScaredDontTouchMyWorlds, false, "Set this to true to disable hardcoded world destruction during Ragnarok and affect ONLY Alfheim")
 		interactEventChecks = loadProp(CATEGORY_GENERAL, "interactEventChecks", interactEventChecks, false, "Distance checks when firing interaction events, results may be unclear")

@@ -239,9 +239,6 @@ class ItemTankMask: ItemRelicBauble("TankMask"), IBaubleRender, IManaUsingItem {
 			
 			player.getActivePotionEffect(Potion.damageBoost.id)?.let { if (it.amplifier == 0) it.duration = max(it.duration, 20) } ?: player.addPotionEffect(PotionEffectU(Potion.damageBoost.id, 20))
 			player.getActivePotionEffect(Potion.resistance.id)?.let { if (it.amplifier == 0) it.duration = max(it.duration, 20) } ?: player.addPotionEffect(PotionEffectU(Potion.resistance.id, 20))
-
-			NetworkService.sendToAll(MessageEffect(player, player.getActivePotionEffect(Potion.damageBoost.id)!!))
-			NetworkService.sendToAll(MessageEffect(player, player.getActivePotionEffect(Potion.resistance.id)!!))
 		}
 		
 		fun sendToHelheim(player: EntityPlayer) {

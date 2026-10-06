@@ -71,6 +71,9 @@ class ItemGungnir: ItemRelic("Gungnir") {
 		if (target == null)
 			target = ASJUtilities.getMouseOver(player, 128.0, false)?.entityHit as? EntityLivingBase ?: return
 		
+		if (!target.isEntityAlive)
+			return
+		
 		val src = DamageSource.causePlayerDamage(player).setDamageBypassesArmor().setTo(ElementalDamage.LIGHTNESS)
 		if (target is EntityDragon)
 			target.attackEntityFromPart(target.dragonPartHead, src, 100f)

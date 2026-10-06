@@ -27,35 +27,23 @@ class TileAnimatedTorch: ASJTile() {
 			val x = xCoord
 			val y = yCoord
 			val z = zCoord
-			
-			when (value) {
-				0 -> {
-					world.notifyBlockOfNeighborChange(x, y, z + 1, blockType)
-					world.notifyBlocksOfNeighborChange(x, y, z + 1, blockType, 2)
-				}
-				1 -> {
-					world.notifyBlockOfNeighborChange(x - 1, y, z, blockType)
-					world.notifyBlocksOfNeighborChange(x - 1, y, z, blockType, 5)
-				}
-				2 -> {
-					world.notifyBlockOfNeighborChange(x, y, z - 1, blockType)
-					world.notifyBlocksOfNeighborChange(x, y, z - 1, blockType, 3)
-				}
-				3 -> {
-					world.notifyBlockOfNeighborChange(x + 1, y, z, blockType)
-					world.notifyBlocksOfNeighborChange(x + 1, y, z, blockType, 4)
-				}
-			}
+
+			getBlockType() // load
+			world.notifyBlocksOfNeighborChange(x, y, z, blockType)
+			world.notifyBlocksOfNeighborChange(x + 1, y, z, blockType, 4)
+			world.notifyBlocksOfNeighborChange(x - 1, y, z, blockType, 5)
+			world.notifyBlocksOfNeighborChange(x, y, z + 1, blockType, 2)
+			world.notifyBlocksOfNeighborChange(x, y, z - 1, blockType, 3)
 		}
 	
-	var rotation = 0.D
+	var rotation = 0.0
 	var rotating = false
-	var lastTickRotation = 0.D
+	var lastTickRotation = 0.0
 	var nextRandomRotation = 0
 	var currentRandomRotation = 0
 	
 	private var rotationTicks = 0
-	var anglePerTick = 0.D
+	var anglePerTick = 0.0
 	
 	private var torchMode = TorchMode.TOGGLE
 	
@@ -108,8 +96,8 @@ class TileAnimatedTorch: ASJTile() {
 		
 		rotationTicks = 5
 		anglePerTick = diff / rotationTicks
-		this.side = side
 		rotating = true
+		this.side = side
 	}
 	
 	@SideOnly(Side.CLIENT)
@@ -132,8 +120,7 @@ class TileAnimatedTorch: ASJTile() {
 			
 			if (rotationTicks <= 0) {
 				rotating = false
-				// done rotating, tell neighbors
-				worldObj.notifyBlocksOfNeighborChange(xCoord, yCoord, zCoord, getBlockType())
+				side = side
 			}
 			
 		} else

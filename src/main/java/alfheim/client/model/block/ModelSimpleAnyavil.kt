@@ -27,9 +27,11 @@ object ModelSimpleAnyavil: ModelBase() {
 	}
 	
 	fun renderAll() {
-		shape1.render(0.0625f)
-		shape2.render(0.0625f)
-		shape3.render(0.0625f)
-		shape4.render(0.0625f)
+		val f5 = 0.0625f
+		
+		shape1.render(f5)
+		shape2.render(f5)
+		shape3.render(f5)
+		shape4.render(f5)
 	}
 }

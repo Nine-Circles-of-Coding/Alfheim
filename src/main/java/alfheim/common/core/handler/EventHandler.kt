@@ -305,19 +305,20 @@ object EventHandler {
 	fun onLivingUpdate(e: LivingUpdateEvent) {
 		if (!AlfheimConfigHandler.enableMMO) return
 		
-		if (e.entityLiving.isPotionActive(AlfheimConfigHandler.potionIDLeftFlame)) {
-			val pe = e.entityLiving.getActivePotionEffect(AlfheimConfigHandler.potionIDLeftFlame)!!
+		val target = e.entityLiving
+		if (target.isPotionActive(AlfheimConfigHandler.potionIDLeftFlame)) {
+			val pe = target.getActivePotionEffect(AlfheimConfigHandler.potionIDLeftFlame)!!
 			pe.duration--
-			if (ASJUtilities.isClient) VisualEffectHandlerClient.onDeathTick(e.entityLiving)
+			if (ASJUtilities.isClient) VisualEffectHandlerClient.onDeathTick(target)
 			if (pe.duration <= 0)
-				e.entityLiving.removePotionEffect(pe.potionID)
+				target.removePotionEffect(pe.potionID)
 			else
 				e.isCanceled = true
 		}
 		
-		if (e.entityLiving.isDead) {
-			val pt = CardinalSystem.PartySystem.getMobParty(e.entityLiving)
-			pt?.setDead(e.entityLiving, true)
+		if (target.isDead) {
+			val pt = CardinalSystem.PartySystem.getMobParty(target)
+			pt?.setDead(target, true)
 		}
 	}
 	

@@ -19,7 +19,7 @@ import vazkii.botania.common.item.ModItems
 import java.util.*
 import kotlin.math.*
 
-class EntityJellyfish(world: World): EntityWaterMob(world), IElementalEntity, IAlfheimMob {
+class EntityJellyfish(world: World?): EntityWaterMob(world), IElementalEntity, IAlfheimMob {
 	
 	var jellyPitch = 0f
 	var prevJellyPitch = 0f

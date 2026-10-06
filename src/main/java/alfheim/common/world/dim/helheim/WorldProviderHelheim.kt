@@ -123,14 +123,12 @@ class WorldProviderHelheim: WE_WorldProvider() {
 			target.noClip = false
 			
 			if (target.worldObj.isRemote) return
-			val iterator = target.activePotionsMap.keys.iterator()
-			while (iterator.hasNext()) {
-				val id = iterator.next() as Int
-				if (id == AlfheimConfigHandler.potionIDWisdom) continue
-				
-				iterator.remove()
-				val whyIsThereNPE = target.activePotionsMap[id] as? PotionEffect ?: continue
-				target.onFinishedPotionEffect(whyIsThereNPE)
+			
+			target.activePotionsMap.iterator().onEach { (id, pe) ->
+				if (id == AlfheimConfigHandler.potionIDWisdom) return@onEach
+
+				remove()
+				target.onFinishedPotionEffect(pe as PotionEffect)
 			}
 		}
 		

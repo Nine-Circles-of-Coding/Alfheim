@@ -16,7 +16,7 @@ import vazkii.botania.common.block.subtile.generating.*
 import java.awt.*
 import java.util.*
 
-class EntityElementalSlime(world: World): EntitySlime(world), IElementalEntity, IAlfheimMob {
+class EntityElementalSlime(world: World?): EntitySlime(world), IElementalEntity, IAlfheimMob {
 	
 	override var elements: EnumSet<ElementalDamage>
 		get() = EnumSet.of(ElementalDamage.entries[dataWatcher.getWatchableObjectInt(2)])

@@ -20,7 +20,7 @@ import net.minecraft.util.*
 import net.minecraft.world.World
 import java.util.*
 
-class EntityMuspelson(world: World): EntityMob(world), IMuspelheimEntity, IAlfheimMob {
+class EntityMuspelson(world: World?): EntityMob(world), IMuspelheimEntity, IAlfheimMob {
 	
 	var noLoot
 		get() = getFlag(6)

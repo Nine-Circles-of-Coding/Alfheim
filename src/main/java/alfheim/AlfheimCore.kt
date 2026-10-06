@@ -22,7 +22,6 @@ import net.minecraft.server.*
 import vazkii.botania.common.*
 import java.io.File
 
-@Suppress("UNUSED_PARAMETER")
 @Mod(modid = MODID, dependencies = "required-after:Botania", useMetadata = true, guiFactory = "$MODID.client.gui.GUIFactory", modLanguageAdapter = KotlinAdapter.className)
 object AlfheimCore {
 	

@@ -4,7 +4,6 @@ import alexsocol.asjlib.mc
 import alexsocol.asjlib.render.*
 import alfheim.api.lib.*
 import net.minecraft.client.model.*
-import net.minecraft.entity.Entity
 import org.lwjgl.opengl.GL11.*
 
 /**
@@ -57,11 +56,9 @@ object ModelManaReflector: ModelBase() {
 		setRotateAngle(shape7, 0.0f, 0.0f, -1.5707964f)
 	}
 	
-	override fun render(entity: Entity, f: Float, f1: Float, f2: Float, f3: Float, f4: Float, f5: Float) {
-		render(f5)
-	}
-	
-	fun render(f5: Float) {
+	fun renderAll() {
+		val f5 = 0.0625f
+		
 		shape3.render(f5)
 		shape4.render(f5)
 		shape5.render(f5)
@@ -78,6 +75,7 @@ object ModelManaReflector: ModelBase() {
 		mc.renderEngine.bindTexture(LibResourceLocations.manaReflectorMirror)
 		ASJShaderHelper.useShader(LibShaderIDs.idCORE)
 		ASJRenderHelper.setBlend()  
+		
 		glBegin(GL_QUADS)
 		glNormal3f(0f, 1f, -1f)
 		glTexCoord2f(0f, 0f)

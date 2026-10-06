@@ -24,6 +24,12 @@ import vazkii.botania.api.lexicon.ILexiconable
 import vazkii.botania.common.core.handler.ConfigHandler
 import java.util.*
 
+/*
+* Used metadata reference:
+* 0 - Slow melting, regular block
+* 1 - Fast melting + additional logic, Niflheim portal activation animation
+* 2 - No melting, for structures
+*/
 class BlockNiflheimIce: BlockMod(material), ILexiconable {
 	
 	init {

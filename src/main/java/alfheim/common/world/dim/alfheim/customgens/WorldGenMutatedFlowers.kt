@@ -4,6 +4,7 @@ import alexsocol.asjlib.*
 import alfheim.api.ModInfo
 import alfheim.common.block.AlfheimBlocks
 import alfheim.common.world.dim.alfheim.biome.BiomePitGiantFlowers
+import net.minecraft.init.Blocks
 import net.minecraft.world.World
 import ru.vamig.worldengine.*
 import ru.vamig.worldengine.standardcustomgen.StructureBaseClass
@@ -39,17 +40,24 @@ object WorldGenMutatedFlowers: StructureBaseClass() {
 		
 		val color = flowerStructures.keys.random(rand)!!
 		val flower = flowerStructures[color]?.random(rand) ?: return false
+
+		if (!world.getBlock(x, world.getTopSolidOrLiquidBlock(x, z) - 1, z).let { it === Blocks.grass || it === AlfheimBlocks.snowGrass })
+			return false
+			
+		SchemaUtils.generate(world, x, y, z, flower, true)
 		
 		val flowerBlock = if (color < 16) ModBlocks.flower else AlfheimBlocks.rainbowGrass
 		val flowerMeta = if (color < 16) color else 2
-		for (u in 0.. ASJUtilities.randInBounds(8, 16)) {
+		
+		repeat(ASJUtilities.randInBounds(8, 16)) {
 			val i = x + ASJUtilities.randInBounds(-4, 4)
 			val k = z + ASJUtilities.randInBounds(-4, 4)
 			val j = world.getTopSolidOrLiquidBlock(i, k)
-			world.setBlock(i, j, k, flowerBlock, flowerMeta, 3)
+			
+			if (flowerBlock.canBlockStay(world, i, k, j))
+				world.setBlock(i, j, k, flowerBlock, flowerMeta, 3)
 		}
 		
-		SchemaUtils.generate(world, x, y, z, flower, true)
 		return true
 	}
 }

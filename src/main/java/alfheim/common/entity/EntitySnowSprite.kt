@@ -21,7 +21,7 @@ import vazkii.botania.common.Botania
 import vazkii.botania.common.entity.EntityFlyingCreature
 import kotlin.math.*
 
-class EntitySnowSprite(world: World): EntityFlyingCreature(world), INiflheimEntity, IAlfheimMob {
+class EntitySnowSprite(world: World?): EntityFlyingCreature(world), INiflheimEntity, IAlfheimMob {
 	
 	private var spawnPosition: ChunkCoordinates? = null
 	

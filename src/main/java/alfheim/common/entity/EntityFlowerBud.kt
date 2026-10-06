@@ -13,7 +13,7 @@ import net.minecraft.util.*
 import net.minecraft.world.*
 import java.util.*
 
-class EntityFlowerBud(world: World): EntityLivingBase(world), IElementalEntity, IKudzuIgnoredEntity {
+class EntityFlowerBud(world: World?): EntityLivingBase(world), IElementalEntity, IKudzuIgnoredEntity {
 	
 	var timer = 0
 	

@@ -335,6 +335,31 @@
 			"warbanner"
 		]
 	},
+	"watcher.death": {
+		"category": "hostile",
+		"sounds": [
+			"watcher/death"
+		]
+	},
+	"watcher.hurt": {
+		"category": "hostile",
+		"sounds": [
+			"watcher/hurt"
+		]
+	},
+	"watcher.idle": {
+		"category": "hostile",
+		"sounds": [
+			"watcher/idle1",
+			"watcher/idle2"
+		]
+	},
+	"watcher.shot": {
+		"category": "hostile",
+		"sounds": [
+			"watcher/shot"
+		]
+	},
 	"wind": {
 		"category": "player",
 		"sounds": [

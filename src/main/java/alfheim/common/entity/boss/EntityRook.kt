@@ -19,7 +19,7 @@ import vazkii.botania.common.core.helper.ItemNBTHelper
 import vazkii.botania.common.item.equipment.tool.terrasteel.ItemTerraPick
 import java.awt.Rectangle
 
-class EntityRook(world: World): EntityCreature(world), IBotaniaBossWithName { // EntityFlugel, EntityIronGolem, EntityWither
+class EntityRook(world: World?): EntityCreature(world), IBotaniaBossWithName { // EntityFlugel, EntityIronGolem, EntityWither
 	
 	var attackTimer: Int
 		get() = dataWatcher.getWatchableObjectInt(21)

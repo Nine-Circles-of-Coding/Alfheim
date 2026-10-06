@@ -113,6 +113,7 @@ import alfheim.common.block.AlfheimBlocks.manaAccelerator
 import alfheim.common.block.AlfheimBlocks.manaFluidBlock
 import alfheim.common.block.AlfheimBlocks.manaIce
 import alfheim.common.block.AlfheimBlocks.manaInfuser
+import alfheim.common.block.AlfheimBlocks.manaModulator
 import alfheim.common.block.AlfheimBlocks.manaReflector
 import alfheim.common.block.AlfheimBlocks.manaTuner
 import alfheim.common.block.AlfheimBlocks.netherPlanks
@@ -366,6 +367,7 @@ import vazkii.botania.common.crafting.*
 import vazkii.botania.common.item.*
 import vazkii.botania.common.item.ModItems.*
 import vazkii.botania.common.lib.LibOreDict.*
+import kotlin.random.Random
 import net.minecraft.init.Items.dye as justDye
 import net.minecraft.init.Items.skull as skullPlacer
 import vazkii.botania.common.item.ModItems.quartz as manaquartz
@@ -2993,14 +2995,14 @@ object AlfheimRecipes {
 		}
 		
 		tuningSaplings = arrayOf(
-			registerItemCraftTuning("kasi kiwen pi kili loje o kama suli",				ItemStack(tunedSapling), ItemStack(sapling)),
-			registerItemCraftTuning("kasi kiwen pi kili loje o kama sike",				ItemStack(tunedSapling, 1, 1), ItemStack(sapling)),
+			registerItemCraftTuning("kasi kiwen pi kili loje o kama suli",				ItemStack(tunedSapling      ), ItemStack(sapling      )),
+			registerItemCraftTuning("kasi kiwen pi kili loje o kama sike",				ItemStack(tunedSapling, 1, 1), ItemStack(sapling      )),
 			registerItemCraftTuning("kasi kiwen walo o kama suli",						ItemStack(tunedSapling, 1, 2), ItemStack(sapling, 1, 2)),
 			registerItemCraftTuning("kasi kiwen seli o kama lili",						ItemStack(tunedSapling, 1, 3), ItemStack(sapling, 1, 3)),
-			registerItemCraftTuning("kasi kiwen pi kili loje o kama jo e kasi linja",	ItemStack(tunedSapling, 1, 4), ItemStack(sapling)),
+			registerItemCraftTuning("kasi kiwen pi kili loje o kama jo e kasi linja",	ItemStack(tunedSapling, 1, 4), ItemStack(sapling      )),
 			registerItemCraftTuning("kasi kiwen pi linja mute laso o kama suli",		ItemStack(tunedSapling, 1, 5), ItemStack(sapling, 1, 1)),
 			registerItemCraftTuning("kasi kiwen pimeja pi kili loje o kama lili",		ItemStack(tunedSapling, 1, 6), ItemStack(sapling, 1, 5)),
-			registerItemCraftTuning("kasi kiwen pi kili loje o kama jo e luka mute",	ItemStack(tunedSapling, 1, 7), ItemStack(sapling)),
+			registerItemCraftTuning("kasi kiwen pi kili loje o kama jo e luka mute",	ItemStack(tunedSapling, 1, 7), ItemStack(sapling      )),
 		)
 		
 		AlfheimAPI.registerIncantation<EntityOcelot>("oiiaiuiiiiai") { it.entityData.setBoolean(AlfheimHookHandler.TAG_OIIA, true); true }
@@ -3075,6 +3077,55 @@ object AlfheimRecipes {
 		tuningSpearSubspace		= registerItemCraftTuning("ilo palisa utala ki lon ma ali pi pilin ala a",	subspaceSpear,		InfusedDreamwoodTwig.stack, RUNE[8], MUSPELHEIM_ESSENCE, subspacian, enlighter, manaBomb)
 		tuningTankMask			= registerItemCraftTuning("len kiwen nasa pi sinpin lawa",					mask,				ItemStack(cosmetic, 1, 22), MAUFTRIUM_NUGGET, SaveIvy.stack, leather_helmet, RUNE[13], manaVoid)
 		tuningThorRing			= registerItemCraftTuning("sike pi palisa luka pi sewi Tola",			    thorRing,			pixieRing, diceStack.copy(), TERRA_STEEL, temperanceStone, RUNE[13], TWIG_THUNDERWOOD)
+
+		AlfheimAPI.registerIncantation<EntityItem>("kule li lon la o jo e ona. o tawa kepeken sike mute", *Array(16) { ItemStack(manaModulator) }) {
+			val stack = it.entityItem
+			if (stack.item !== manaResource || stack.stackSize != 1 || stack.meta != 12) return@registerIncantation false
+			
+			it.setEntityItemStack(ItemStack(string))
+
+			fun randomArray(divergence: Int): IntArray {
+				val target = if (Random.nextBoolean()) 360 else -360
+				val base = target / 16          // +/- 22
+				val remainder = 8
+
+				val result = IntArray(16) { base }
+
+				repeat(remainder) {
+					val i = Random.nextInt(16)
+					result[i] += if (target > 0) 1 else -1
+				}
+
+				repeat(100) {
+					val a = Random.nextInt(16)
+					val b = Random.nextInt(16)
+
+					if (a == b) return@repeat
+
+					val delta = Random.nextInt(-divergence, divergence + 1)
+
+					if (result[a] + delta in base - divergence..base + divergence &&
+						result[b] - delta in base - divergence..base + divergence
+					) {
+						result[a] += delta
+						result[b] -= delta
+					}
+				}
+
+				result.shuffle()
+				return result
+			}
+			
+			randomArray(30).foldIndexed(0f) { id, sum, angle ->
+				val out = ItemStack(manaModulator)
+				ItemNBTHelper.setInt(out, TileManaModulator.TAG_COLOR, id)
+				ItemNBTHelper.setFloat(out, TileManaModulator.TAG_ROTATION, sum)
+				EntityItem(it.worldObj, it.posX, it.posY, it.posZ, out).spawn()
+				sum + angle
+			}
+			
+			true
+		}
 	}
 	
 	private inline fun <reified T: EntityLivingBase> registerSlimeGrowthTune(item: Any): TunerIncantation<EntityLivingBase> {

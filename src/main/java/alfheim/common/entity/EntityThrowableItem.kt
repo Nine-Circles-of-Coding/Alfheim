@@ -16,13 +16,12 @@ class EntityThrowableItem: EntityThrowable {
 	constructor(player: EntityPlayer): super(player.worldObj, player)
 	
 	override fun onImpact(movingObject: MovingObjectPosition?) {
-		if (thrower == null) return
 		if (worldObj.isRemote) return
 		if (movingObject == null) return
 		
 		getEntitiesWithinAABB(worldObj, EntityLivingBase::class.java, boundingBox.expand(8.0, 2.0, 8.0)).forEach { living ->
 			if (getDistanceSqToEntity(living) >= 16.0) return@forEach
-			living.attackEntityFrom(EntityDamageSourceIndirect("fireball", this, thrower).setFireDamage(), 3f)
+			living.attackEntityFrom((if (thrower == null) EntityDamageSource("fireball", this) else EntityDamageSourceIndirect("fireball", this, thrower)).setFireDamage(), 3f)
 			living.setFire(10)
 		}
 		

@@ -34,7 +34,7 @@ object RenderItemManaReflector: IItemRenderer {
 		}
 		
 		mc.renderEngine.bindTexture(LibResourceLocations.manaReflector)
-		ModelManaReflector.render(0.0625f)
+		ModelManaReflector.renderAll()
 		
 		glPopMatrix()
 	}

@@ -88,7 +88,7 @@ import net.minecraft.entity.projectile.*
 import net.minecraft.init.*
 import net.minecraft.inventory.*
 import net.minecraft.item.*
-import net.minecraft.nbt.*
+import net.minecraft.nbt.NBTTagCompound
 import net.minecraft.network.play.server.*
 import net.minecraft.pathfinding.*
 import net.minecraft.potion.*
@@ -104,6 +104,7 @@ import net.minecraftforge.client.IItemRenderer.*
 import net.minecraftforge.common.*
 import net.minecraftforge.common.util.*
 import net.minecraftforge.event.entity.living.LivingEvent.*
+import net.minecraftforge.event.terraingen.DecorateBiomeEvent.Decorate
 import net.minecraftforge.fluids.*
 import net.minecraftforge.oredict.*
 import thaumcraft.api.aspects.*
@@ -2330,4 +2331,8 @@ object AlfheimHookHandler {
 		
 		return result
 	}
+
+	@JvmStatic
+	@Hook(returnCondition = ON_TRUE)
+	fun onWorldDecoration(bdh: BiomeDecorationHandler, event: Decorate) = event.world.provider.dimensionId in AlfheimConfigHandler.flowerGenDimBlacklist
 }

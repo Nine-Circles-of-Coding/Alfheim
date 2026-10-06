@@ -27,7 +27,7 @@ import vazkii.botania.client.core.handler.BossBarHandler
 import java.awt.Rectangle
 import kotlin.math.max
 
-class EntityDedMoroz(world: World): EntityMob(world), IBotaniaBossWithName, INiflheimEntity {
+class EntityDedMoroz(world: World?): EntityMob(world), IBotaniaBossWithName, INiflheimEntity {
 	
 	var noLoot: Boolean
 		get() = getFlag(6)

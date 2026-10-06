@@ -361,7 +361,7 @@ object RagnarokHandler {
 
 		if (ASJUtilities.isServer) NetworkService.sendToAll(Message1d(M1d.NOSUNMOON, 0.0))
 		
-		if (canEndRagnarok()) endRagnarok()
+//		if (canEndRagnarok()) endRagnarok() // WTF, why???
 		
 		save()
 	}

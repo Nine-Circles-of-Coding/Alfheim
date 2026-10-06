@@ -1,40 +1,41 @@
 package alfheim.common.core.asm.hook.replacer
 
-import alexsocol.asjlib.get
-import alexsocol.asjlib.set
-import alexsocol.asjlib.setMotion
-import alexsocol.asjlib.spawn
-import alfheim.common.block.*
-import alfheim.common.core.handler.*
-import alfheim.common.core.util.*
-import cofh.thermalfoundation.fluid.*
-import com.KAIIIAK.classManipulators.*
+import alexsocol.asjlib.*
+import alfheim.common.block.AlfheimBlocks
+import alfheim.common.core.handler.AlfheimConfigHandler
+import alfheim.common.core.util.DamageSourceSpell
+import cofh.thermalfoundation.fluid.TFFluids
+import com.KAIIIAK.classManipulators.HookReplacer
 import com.KAIIIAK.classManipulators.HookReplacer.Replacer.*
 import net.minecraft.block.*
 import net.minecraft.entity.*
 import net.minecraft.entity.item.EntityItem
-import net.minecraft.entity.monster.*
-import net.minecraft.entity.passive.*
+import net.minecraft.entity.monster.EntitySlime
+import net.minecraft.entity.passive.EntityAnimal
 import net.minecraft.entity.player.*
 import net.minecraft.init.*
-import net.minecraft.inventory.*
+import net.minecraft.inventory.InventoryCrafting
 import net.minecraft.item.*
 import net.minecraft.item.crafting.IRecipe
-import net.minecraft.network.play.server.*
-import net.minecraft.potion.*
-import net.minecraft.util.*
-import net.minecraft.world.*
-import net.minecraftforge.oredict.*
-import vazkii.botania.common.block.*
-import vazkii.botania.common.block.subtile.generating.*
+import net.minecraft.nbt.NBTTagCompound
+import net.minecraft.network.play.server.S12PacketEntityVelocity
+import net.minecraft.potion.Potion
+import net.minecraft.util.DamageSource
+import net.minecraft.world.World
+import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent
+import net.minecraftforge.oredict.OreDictionary
+import vazkii.botania.common.block.ModBlocks
+import vazkii.botania.common.block.subtile.generating.SubTileNarslimmus
 import vazkii.botania.common.block.tile.*
-import vazkii.botania.common.core.handler.*
-import vazkii.botania.common.core.handler.SheddingHandler.*
-import vazkii.botania.common.core.helper.*
-import vazkii.botania.common.crafting.recipe.*
-import vazkii.botania.common.entity.*
-import vazkii.botania.common.item.equipment.bauble.*
-import vazkii.botania.common.item.rod.*
+import vazkii.botania.common.block.tile.mana.TileSpreader
+import vazkii.botania.common.core.handler.SheddingHandler
+import vazkii.botania.common.core.handler.SheddingHandler.ShedPattern
+import vazkii.botania.common.core.helper.ItemNBTHelper
+import vazkii.botania.common.crafting.recipe.CompositeLensRecipe
+import vazkii.botania.common.entity.EntityDoppleganger
+import vazkii.botania.common.item.equipment.bauble.ItemFlightTiara
+import vazkii.botania.common.item.equipment.bauble.ItemWaterRing
+import vazkii.botania.common.item.rod.ItemGravityRod
 import java.util.*
 
 //@formatter:off
@@ -254,5 +255,23 @@ fun combineOrEject(tile: TileCraftCrate, craftingResult: ItemStack) {
 	
 	if (!tile.worldObj.isRemote) EntityItem(tile.worldObj, tile.xCoord + 0.5, tile.yCoord - 0.5, tile.zCoord + 0.5, at).apply { setMotion(0.0) }.spawn()
 	tile[9] = craftingResult
+}
+
+@HookReplacer(removePop = true, onlyNthMatches = [2], isMandatory = false) // lololol
+fun readCustomNBT(tile: TileSpreader, cmp: NBTTagCompound) {
+	startFROM()
+	ASTORE("6")
+	startTO()
+	ASTORE("6")
+	tile.identity = ALOAD("6")
+	stop()
+}
+
+@HookReplacer
+fun updatePlayerFlyStatus(item: ItemFlightTiara, event: LivingUpdateEvent?) {
+	startFROM()
+	AANY<EntityPlayer>().capabilities.disableDamage = false
+	startTO()
+	stop()
 }
 //@formatter:on

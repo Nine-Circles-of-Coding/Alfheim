@@ -14,7 +14,7 @@ import vazkii.botania.common.item.ModItems
 /**
  * All the mana is mine mahhhaahahha
  */
-class EntityVoidCreeper(world: World): EntityCreeper(world), IAlfheimMob {
+class EntityVoidCreeper(world: World?): EntityCreeper(world), IAlfheimMob {
 	
 	override fun dropFewItems(par1: Boolean, par2: Int) {
 		if (par1 && Math.random() < AlfheimConfigHandler.blackLotusDropRate)

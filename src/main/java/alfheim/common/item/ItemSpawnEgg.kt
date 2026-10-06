@@ -9,6 +9,7 @@ import net.minecraft.entity.*
 import net.minecraft.entity.player.EntityPlayer
 import net.minecraft.init.Items
 import net.minecraft.item.*
+import net.minecraft.tileentity.TileEntityMobSpawner
 import net.minecraft.util.*
 import net.minecraft.world.World
 
@@ -32,6 +33,8 @@ class ItemSpawnEgg: ItemMod("SpawnEgg") {
 		var j = y
 		var k = z
 		
+		if (tryAssignToSpawner(world, i, j, k, stack.meta)) return true
+		
 		val block = world.getBlock(i, j, k)
 		i += Facing.offsetsXForSide[side]
 		j += Facing.offsetsYForSide[side]
@@ -40,7 +43,7 @@ class ItemSpawnEgg: ItemMod("SpawnEgg") {
 		var yOff = 0.0
 		if (side == 1 && block.renderType == 11) yOff = 0.5
 		
-		val entity = spawnCreature(world, stack.getItemDamage(), i.D + 0.5, j.D + yOff, k.D + 0.5) ?: return false
+		val entity = spawnCreature(world, stack.meta, i.D + 0.5, j.D + yOff, k.D + 0.5) ?: return false
 		
 		if (entity is EntityLivingBase && stack.hasDisplayName()) (entity as EntityLiving).customNameTag = stack.displayName
 		
@@ -49,6 +52,16 @@ class ItemSpawnEgg: ItemMod("SpawnEgg") {
 		return true
 	}
 	
+	fun tryAssignToSpawner(world: World, x: Int, y: Int, z: Int, id: Int): Boolean {
+		if (id !in mappings.indices) return false
+		
+		val spawner = world.getTileEntity(x, y, z) as? TileEntityMobSpawner ?: return false
+		spawner.func_145881_a().setEntityName(EntityList.classToStringMapping[mappings[id].first].toString())
+		world.markBlockForUpdate(x, y, z)
+		
+		return true
+	}
+
 	/**
 	 * Called whenever this item is equipped and the right mouse button is pressed. Args: itemStack, world, entityPlayer
 	 */
@@ -140,9 +153,13 @@ class ItemSpawnEgg: ItemMod("SpawnEgg") {
 			mappings.add(clazz to color1 with color2)
 		}
 		
-		inline fun <reified T: Entity> forEntity(entity: T) = forEntity<T>()
+		fun forEntity(entity: Entity): ItemStack? {
+			val i = mappings.indexOfFirst { it.first == entity::class.java }
+			if (i == -1) return null
+			return ItemStack(AlfheimItems.spawnEgg, 1, i)
+		}
 		
-		inline fun <reified T: Entity> forEntity(): ItemStack? {
+		inline fun <reified T> forEntity(): ItemStack? {
 			val i = mappings.indexOfFirst { it.first == T::class.java }
 			if (i == -1) return null
 			return ItemStack(AlfheimItems.spawnEgg, 1, i)

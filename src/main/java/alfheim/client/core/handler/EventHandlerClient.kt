@@ -1,47 +1,46 @@
 package alfheim.client.core.handler
 
 import alexsocol.asjlib.*
-import alexsocol.asjlib.math.*
-import alexsocol.asjlib.render.*
-import alexsocol.patcher.event.*
+import alexsocol.asjlib.math.Vector3
+import alexsocol.asjlib.render.ASJRenderHelper
+import alexsocol.patcher.event.EntityUpdateEvent
 import alfheim.api.*
-import alfheim.api.entity.*
-import alfheim.api.lib.*
+import alfheim.api.entity.raceID
+import alfheim.api.lib.LibResourceLocations
 import alfheim.client.core.handler.CardinalSystemClient.PlayerSegmentClient
 import alfheim.client.core.handler.CardinalSystemClient.SpellCastingSystemClient
 import alfheim.client.core.handler.CardinalSystemClient.TimeStopSystemClient
 import alfheim.client.gui.ItemsRemainingRenderHandler
 import alfheim.client.render.entity.*
-import alfheim.client.render.item.*
+import alfheim.client.render.item.RenderItemFlugelHead
 import alfheim.client.render.particle.*
 import alfheim.client.render.world.*
-import alfheim.common.core.handler.*
-import alfheim.common.core.helper.*
-import alfheim.common.crafting.recipe.workbench.*
-import alfheim.common.item.equipment.bauble.*
-import alfheim.common.network.*
-import alfheim.common.network.packet.*
-import baubles.common.lib.*
+import alfheim.common.core.handler.AlfheimConfigHandler
+import alfheim.common.core.helper.ContributorsPrivacyHelper
+import alfheim.common.crafting.recipe.workbench.RecipeSaveIvy
+import alfheim.common.item.equipment.bauble.ItemElvenDisguise
+import alfheim.common.network.NetworkService
+import alfheim.common.network.packet.MessageKeyBindS
+import baubles.common.lib.PlayerHandler
 import com.mojang.authlib.minecraft.MinecraftProfileTexture.Type
 import cpw.mods.fml.common.eventhandler.*
 import cpw.mods.fml.common.gameevent.TickEvent.*
-import cpw.mods.fml.common.network.FMLNetworkEvent.*
+import cpw.mods.fml.common.network.FMLNetworkEvent.ClientDisconnectionFromServerEvent
 import cpw.mods.fml.relauncher.*
-import net.minecraft.block.material.*
-import net.minecraft.client.entity.*
+import net.minecraft.block.material.Material
+import net.minecraft.client.entity.AbstractClientPlayer
 import net.minecraft.client.renderer.*
-import net.minecraft.entity.boss.*
-import net.minecraft.entity.player.*
-import net.minecraft.init.*
+import net.minecraft.entity.boss.IBossDisplayData
+import net.minecraft.entity.player.EntityPlayer
+import net.minecraft.init.Blocks
 import net.minecraftforge.client.event.*
-import net.minecraftforge.client.event.RenderGameOverlayEvent.*
-import net.minecraftforge.event.entity.living.LivingEvent.*
+import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent
 import net.minecraftforge.event.entity.player.*
 import org.lwjgl.opengl.GL11.*
-import vazkii.botania.client.core.handler.*
-import vazkii.botania.common.*
-import vazkii.botania.common.item.*
-import vazkii.botania.common.item.equipment.bauble.*
+import vazkii.botania.client.core.handler.ClientTickHandler
+import vazkii.botania.common.Botania
+import vazkii.botania.common.item.ModItems
+import vazkii.botania.common.item.equipment.bauble.ItemMonocle
 
 object EventHandlerClient {
 	
@@ -53,7 +52,7 @@ object EventHandlerClient {
 	@SubscribeEvent
 	@SideOnly(Side.CLIENT)
 	fun onDrawScreenPre(event: RenderGameOverlayEvent.Pre) {
-		if (event.type === ElementType.BOSSHEALTH && AlfheimConfigHandler.enableMMO)
+		if (event.type === RenderGameOverlayEvent.ElementType.BOSSHEALTH && AlfheimConfigHandler.enableMMO)
 			event.isCanceled = true
 	}
 	
@@ -279,9 +278,19 @@ object EventHandlerClient {
 		e.isCanceled = true
 	}
 	
+//	val cyl = AdvancedModelLoader.loadModel(ResourceLocation(ModInfo.MODID, "model/cyl.obj"))
+	
 	@SubscribeEvent
 	@SideOnly(Side.CLIENT)
 	fun onRenderWorldLastEvent(e: RenderWorldLastEvent) {
+//		glPushMatrix()
+//		ASJRenderHelper.interpolatedTranslationReverse(mc.thePlayer)
+//		glScaled(1/25.0)
+//		glDisable(GL_TEXTURE_2D)
+//		cyl.renderAll()
+//		glEnable(GL_TEXTURE_2D)
+//		glPopMatrix()
+		
 		if (AlfheimConfigHandler.enableMMO) renderMMO()
 		
 		glAlphaFunc(GL_GREATER, 0f)

@@ -9,7 +9,6 @@ import alfheim.common.network.*
 import alfheim.common.network.packet.*
 import cpw.mods.fml.common.*
 import cpw.mods.fml.common.eventhandler.*
-import cpw.mods.fml.common.gameevent.*
 import cpw.mods.fml.common.gameevent.TickEvent.*
 import net.minecraft.block.*
 import net.minecraft.client.renderer.*
@@ -76,9 +75,9 @@ class ItemRedstoneRod: ItemMod("RodRedstone") {
 						if (block === Blocks.air) continue
 						
 						if (world.getBlockPowerInput(x, y, z) > 0)
-							renderBlockOutlineAt(ChunkCoordinates(x, y, z), 0xFF0000, 3F, world, block)
+							renderBlockOutlineAt(x, y, z, 0xFF0000, 3F, world, block)
 						else if (world.getStrongestIndirectPower(x, y, z) > 0)
-							renderBlockOutlineAt(ChunkCoordinates(x, y, z), 0x800000, 1F, world, block)
+							renderBlockOutlineAt(x, y, z, 0x800000, 1F, world, block)
 					}
 			
 			glEnable(GL_TEXTURE_2D)
@@ -134,16 +133,16 @@ class ItemRedstoneRod: ItemMod("RodRedstone") {
 			glPopMatrix()
 		}
 		
-		private fun renderBlockOutlineAt(pos: ChunkCoordinates, color: Int, thickness: Float, world: World, block: Block) {
+		private fun renderBlockOutlineAt(x: Int, y: Int, z: Int, color: Int, thickness: Float, world: World, block: Block) {
 			glPushMatrix()
-			glTranslated(pos.posX - RenderManager.renderPosX, pos.posY - RenderManager.renderPosY, pos.posZ - RenderManager.renderPosZ + 1)
+			glTranslated(x - RenderManager.renderPosX, y - RenderManager.renderPosY, z - RenderManager.renderPosZ + 1)
 			
 			val (r, g, b) = Color(color).getRGBColorComponents(null)
 			glColor4f(r, g, b, 1f)
 			
 			run drawWireframe@ {
-				val axis = block.getSelectedBoundingBoxFromPool(world, pos.posX, pos.posY, pos.posZ) ?: return@drawWireframe
-				axis.offset(-pos.posX, -pos.posY, -pos.posZ - 1)
+				val axis = block.getSelectedBoundingBoxFromPool(world, x, y, z) ?: return@drawWireframe
+				axis.offset(-x, -y, -z - 1)
 				
 				glLineWidth(thickness)
 				renderBlockOutline(axis)

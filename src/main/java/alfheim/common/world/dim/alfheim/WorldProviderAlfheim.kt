@@ -114,10 +114,6 @@ class WorldProviderAlfheim: WE_WorldProvider() {
 		else super.calculateCelestialAngle(worldTicks, partialTicks)
 	}
 	
-	override fun getBiomeGenForCoords(x: Int, z: Int): BiomeGenBase {
-		return if (ASJUtilities.isClient) BiomeField else super.getBiomeGenForCoords(x, z)
-	}
-	
 	override fun setSpawnPoint(x: Int, y: Int, z: Int) {
 		if (ASJUtilities.isServer) worldObj.customData.spawnpoint = ChunkCoordinates(x, y, z)
 	}

@@ -4,6 +4,7 @@ import alexsocol.asjlib.*
 import alfheim.api.*
 import alfheim.api.block.tile.SubTileAnomalyBase.EnumAnomalyRarity
 import alfheim.common.block.AlfheimBlocks
+import alfheim.common.block.alt.BlockAltLeaves
 import alfheim.common.block.tile.*
 import alfheim.common.core.handler.AlfheimConfigHandler
 import alfheim.common.world.dim.alfheim.structure.*
@@ -35,8 +36,9 @@ object WorldGenAlfheim: IWorldGenerator {
 	fun generateAlfheim(world: World, chunkX: Int, chunkZ: Int, rand: Random) {
 		if (chunkX == 0 && chunkZ == 0) StructureSpawnpoint.generate(world, rand)
 		if (chunkX == 0 && chunkZ == -3) {
-			world.setBlock(2, 226, -45, AlfheimBlocks.yggFlower)
-			(world.getTileEntity(2, 226, -45) as TileYggFlower).setup()
+			world.setBlock(2, 226, -45, AlfheimBlocks.altLeaves, BlockAltLeaves.yggMeta, 2)
+			world.setBlock(2, 227, -45, AlfheimBlocks.yggFlower)
+			(world.getTileEntity(2, 227, -45) as TileYggFlower).setup()
 		}
 		if (chunkX == 0 && chunkZ == -6) {
 			SchemaUtils.generate(world, 0, 6, -96, "${ModInfo.MODID}/schemas/FenrirCave", false)

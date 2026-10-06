@@ -32,7 +32,7 @@ object RenderItemYggFlower: IItemRenderer {
 		glScaled(1.5)
 		
 		mc.renderEngine.bindTexture(LibResourceLocations.yggFlower)
-		ModelYggFlower.render()
+		ModelYggFlower.renderFlower()
 		
 		discard()
 		glPopMatrix()

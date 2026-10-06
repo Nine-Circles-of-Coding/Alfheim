@@ -30,7 +30,7 @@ import vazkii.botania.client.core.handler.BossBarHandler
 import java.awt.Rectangle
 import kotlin.math.*
 
-class EntityFenrirNew(world: World): EntityCreature(world), IBotaniaBossWithName, IAncientWolf {
+class EntityFenrirNew(world: World?): EntityCreature(world), IBotaniaBossWithName, IAncientWolf {
 	
 	// cooldowns
 	var anySkillCD = 0

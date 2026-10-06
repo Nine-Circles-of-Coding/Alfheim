@@ -1,7 +1,7 @@
 package alfheim.client.model.block
 
-import net.minecraft.client.model.*
-import net.minecraft.entity.Entity
+import net.minecraft.client.model.ModelBase
+import net.minecraft.client.model.ModelRenderer
 
 object ModelBarrel: ModelBase() {
 	
@@ -394,12 +394,6 @@ object ModelBarrel: ModelBase() {
 	fun renderCover(f5: Float) {
 		cover.render(f5)
 		handle.render(f5)
-	}
-	
-	override fun render(entity: Entity, f: Float, f1: Float, f2: Float, f3: Float, f4: Float, f5: Float) {
-		super.render(entity, f, f1, f2, f3, f4, f5)
-		setRotationAngles(f, f1, f2, f3, f4, f5, entity)
-		render(f5)
 	}
 	
 	fun setRotation(model: ModelRenderer, x: Float, y: Float, z: Float) {

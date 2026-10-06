@@ -29,7 +29,7 @@ import java.awt.Rectangle
 import java.util.*
 import kotlin.math.*
 
-class EntityThrym(world: World): EntityPrimalBoss(world), INiflheimEntity {
+class EntityThrym(world: World?): EntityPrimalBoss(world), INiflheimEntity {
 	
 	override val whirlParticleSet = 0
 	override val arenaName = "Thrym"

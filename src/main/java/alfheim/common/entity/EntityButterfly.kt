@@ -21,9 +21,9 @@ import vazkii.botania.common.item.ModItems
 import java.awt.Color
 import kotlin.math.*
 
-class EntityButterfly(world: World): EntityFlyingCreature(world), IAlfheimMob {
+class EntityButterfly(world: World?): EntityFlyingCreature(world), IAlfheimMob {
 	
-	/** Coordinates of where the pixie spawned.  */
+	/** Coordinates of where the butterfly spawned.  */
 	private var spawnPosition: ChunkCoordinates? = null
 	
 	var isGiant

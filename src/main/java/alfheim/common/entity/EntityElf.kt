@@ -39,7 +39,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent
 import java.util.*
 import kotlin.math.abs
 
-class EntityElf(world: World): EntityCreature(world), INpc, IIntersectAttackEntity, IElementalEntity, IAlfheimMob {
+class EntityElf(world: World?): EntityCreature(world), INpc, IIntersectAttackEntity, IElementalEntity, IAlfheimMob {
 	
 	var job
 		get() = EnumElfJob[dataWatcher.getWatchableObjectInt(3)]

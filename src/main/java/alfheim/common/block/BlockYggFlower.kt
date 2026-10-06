@@ -1,18 +1,19 @@
 package alfheim.common.block
 
+import alexsocol.asjlib.extendables.MaterialPublic
 import alfheim.api.ModInfo
 import alfheim.common.block.alt.BlockAltLeaves
 import alfheim.common.block.base.BlockContainerMod
 import alfheim.common.block.tile.TileYggFlower
-import net.minecraft.block.material.Material
+import net.minecraft.block.material.MapColor
 import net.minecraft.client.renderer.texture.IIconRegister
 import net.minecraft.entity.player.EntityPlayer
 import net.minecraft.world.*
 
-class BlockYggFlower: BlockContainerMod(Material.plants) {
+class BlockYggFlower: BlockContainerMod(material) {
 	
 	init {
-		setBlockBounds(0f, 0f, 0f, 1f, 0.25f, 1f)
+		setBlockBounds(0f, 0f, 0.75f, 1f, 1f, 1f)
 		setBlockName("YggdrasilFlower")
 		setBlockTextureName("${ModInfo.MODID}:YggdrasilFlower")
 		setBlockUnbreakable()
@@ -26,11 +27,15 @@ class BlockYggFlower: BlockContainerMod(Material.plants) {
 		(world.getTileEntity(x, y, z) as? TileYggFlower)?.harvestFruit() == true
 	
 	override fun canBlockStay(world: World, x: Int, y: Int, z: Int) =
-		world.getBlock(x, y - 1, z) === AlfheimBlocks.altLeaves && world.getBlockMetadata(x, y - 1, z) % 8 == BlockAltLeaves.yggMeta
+		world.getBlock(x, y, z + 1) === AlfheimBlocks.altLeaves && world.getBlockMetadata(x, y, z + 1) % 8 == BlockAltLeaves.yggMeta
 	
 	override fun createNewTileEntity(world: World?, meta: Int) = TileYggFlower()
 	override fun registerBlockIcons(reg: IIconRegister) = Unit
 	override fun isOpaqueCube() = false
 	override fun renderAsNormalBlock() = false
 	override fun getRenderType() = -1
+	
+	companion object {
+		val material = MaterialPublic(MapColor.foliageColor, solid = false, blocksLight = false, opaque = false)
+	}
 }

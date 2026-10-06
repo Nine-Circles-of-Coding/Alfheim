@@ -14,6 +14,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent
 import cpw.mods.fml.common.registry.GameRegistry
 import cpw.mods.fml.relauncher.*
 import net.minecraft.block.*
+import net.minecraft.block.material.Material
 import net.minecraft.client.renderer.texture.IIconRegister
 import net.minecraft.creativetab.CreativeTabs
 import net.minecraft.entity.item.EntityItem
@@ -40,7 +41,6 @@ class BlockRainbowGrass: BlockTallGrass(), ILexiconable, IPickupAchievement, IIn
 	var glowingIcon: IIcon? = null
 	
 	companion object {
-		
 		const val GRASS = 0
 		const val AURORA = 1
 		const val FLOWER = 2
@@ -49,6 +49,7 @@ class BlockRainbowGrass: BlockTallGrass(), ILexiconable, IPickupAchievement, IIn
 	}
 	
 	init {
+		blockMaterial = Material.plants
 		setBlockName("rainbowGrass")
 		setCreativeTab(AlfheimTab)
 		setStepSound(soundTypeGrass)

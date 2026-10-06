@@ -156,7 +156,7 @@ object WaterBowlDispenserHandler: BehaviorDefaultDispenseItem() {
 		val k = block.zInt + enumfacing.frontOffsetZ
 		val target = world.getBlock(i, j, k)
 		val l = world.getBlockMetadata(i, j, k)
-		val item = if (target === Blocks.flowing_water && l == 0) { // no need in check for static water because of block update
+		val item = if ((target === Blocks.flowing_water || target === Blocks.water) && l == 0) {
 			ModItems.waterBowl
 		} else {
 			return super.dispenseStack(block, stack)

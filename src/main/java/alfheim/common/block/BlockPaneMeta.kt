@@ -33,7 +33,7 @@ open class BlockPaneMeta @JvmOverloads constructor(mat: Material, val subtypes: 
 	}
 	
 	override fun getSubBlocks(block: Item, tab: CreativeTabs?, list: MutableList<Any?>) {
-		texture.indices.mapTo(list) { ItemStack(block, 1, it) }
+		list.addAll(Array(subtypes) { ItemStack(block, 1, it) })
 	}
 	
 	override fun damageDropped(meta: Int) = meta

@@ -31,6 +31,7 @@ class BlockRedStringWatcher: BlockRedString("RedStringWatcher"), IWandable {
 		return if (active) 15 else 0
 	}
 	
+	override fun shouldCheckWeakPower(world: IBlockAccess?, x: Int, y: Int, z: Int, side: Int) = false
 	override fun isNormalCube() = true
 	override fun isNormalCube(world: IBlockAccess?, x: Int, y: Int, z: Int) = true
 	override fun canProvidePower() = true
@@ -46,8 +47,13 @@ class BlockRedStringWatcher: BlockRedString("RedStringWatcher"), IWandable {
 	
 	override fun onUsedByWand(player: EntityPlayer, stack: ItemStack?, world: World, x: Int, y: Int, z: Int, side: Int): Boolean {
 		val tile = world.getTileEntity(x, y, z) as? TileRedStringWatcher ?: return false
-		tile.rsFromAss = !tile.rsFromAss
-		ASJUtilities.say(player, "alfheimmisc.")
+		if (player.isSneaking) {
+			tile.doDelay = !tile.doDelay
+			if (ASJUtilities.isServer) ASJUtilities.say(player, "alfheimmisc.watcher.doDelay.${tile.doDelay}")
+		} else {
+			tile.rsFromAss = !tile.rsFromAss
+			if (ASJUtilities.isServer) ASJUtilities.say(player, "alfheimmisc.watcher.rsFromAss.${tile.rsFromAss}")
+		}
 		return true
 	}
 }

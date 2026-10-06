@@ -1005,8 +1005,10 @@ alfheimmisc.teamnotmob=Член группы не может быть выдел
 alfheimmisc.tgtooltip=Нажмите &b%s&7, чтобы открыть меню Traveller's Gear
 alfheimmisc.unknownMaterials=Неизвестные материалы
 alfheimmisc.update=О-оу, кажется, Вы играете на устаревшей версии Alfheim (%s). Возможно, Вам стоит обновиться до %s?
-alfheimmisc.watcher.true=Только сзади
-alfheimmisc.watcher.false=Во все стороны
+alfheimmisc.watcher.doDelay.true=Длинный импульс
+alfheimmisc.watcher.doDelay.false=Короткий импульс
+alfheimmisc.watcher.rsFromAss.true=Только сзади
+alfheimmisc.watcher.rsFromAss.false=Во все стороны
 alfheimmisc.wolfblood=Вы чувствуете, как сила волчьей крови течет по вашим венам!
 
 alfheimmisc.panel.esmDisabled=§4Недоступно: ESM отключён
@@ -1133,6 +1135,10 @@ entity.alfheim.Thrym.name=Трим
 entity.alfheim.VenusHumanTrap.name=Венерина человеколовка
 entity.alfheim.VoidCreeper.name=Манапоглощающий крипер
 entity.alfheim.WarBanner.name=Боевое знамя
+entity.alfheim.Watcher.name=Полиэдр
+entity.alfheim.Watcher.fire.name=Магмокрылый полиэдр
+entity.alfheim.Watcher.ice.name=Хладнокрылый полиэдр
+entity.alfheim.WatcherBlast.name=Вспышка полиэдра
 
 entity.alfheim.priest0.name=Служитель Тора
 entity.alfheim.priest1.name=Служитель Сиф

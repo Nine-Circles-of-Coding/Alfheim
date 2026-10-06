@@ -39,7 +39,7 @@ import kotlin.math.*
 typealias PrimalBossMovingSound = EntityBoundMovingSound<EntityPrimalBoss>
 
 @Suppress("LeakingThis")
-abstract class EntityPrimalBoss(world: World): EntityCreature(world), IBotaniaBossWithName, IIntersectAttackEntity, ICustomArmSwingEndEntity, IForceKill, IElementalEntity, IMob {
+abstract class EntityPrimalBoss(world: World?): EntityCreature(world), IBotaniaBossWithName, IIntersectAttackEntity, ICustomArmSwingEndEntity, IForceKill, IElementalEntity, IMob {
 	
 	private var maxHit = 1f
 	private var lastHit = 0f

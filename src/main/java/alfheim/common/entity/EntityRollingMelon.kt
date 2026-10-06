@@ -15,7 +15,7 @@ import net.minecraft.util.*
 import net.minecraft.world.World
 import kotlin.math.PI
 
-class EntityRollingMelon(world: World): EntityCreature(world), IAlfheimMob {
+class EntityRollingMelon(world: World?): EntityCreature(world), IAlfheimMob {
 	
 	var isLava: Boolean
 		get() = getFlag(6)
@@ -48,7 +48,7 @@ class EntityRollingMelon(world: World): EntityCreature(world), IAlfheimMob {
 	
 	override fun isAIEnabled() = true
 	
-	override fun getCommandSenderName() = StatCollector.translateToLocal("entity.${EntityList.getEntityString(this) ?: "generic"}${if (isLava) ".lava" else ""}.name")!!
+	override fun getCommandSenderName() = StatCollector.translateToLocal("entity.${EntityList.getEntityString(this)}${if (isLava) ".lava" else ""}.name")!!
 	
 	override fun onLivingUpdate() {
 		super.onLivingUpdate()

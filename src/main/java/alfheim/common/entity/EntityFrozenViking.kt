@@ -16,7 +16,7 @@ import net.minecraft.util.MovingObjectPosition
 import net.minecraft.world.World
 import kotlin.math.min
 
-class EntityFrozenViking(world: World): EntityMob(world), INiflheimEntity, IAlfheimMob, IRangedAttackMob {
+class EntityFrozenViking(world: World?): EntityMob(world), INiflheimEntity, IAlfheimMob, IRangedAttackMob {
 	
 	private val aiArrowAttack = EntityAIArrowAttack(this, 1.0, 20, 60, 15.0f)
 	private val aiAttackOnCollide = EntityAIAttackOnCollide(this, EntityPlayer::class.java, 1.0, false)

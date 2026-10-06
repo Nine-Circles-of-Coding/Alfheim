@@ -35,7 +35,7 @@ import vazkii.botania.common.Botania
 import java.awt.Rectangle
 import kotlin.math.*
 
-class EntityFenrir(world: World): EntityCreature(world), IBotaniaBossWithName, IMob {
+class EntityFenrir(world: World?): EntityCreature(world), IBotaniaBossWithName, IMob {
 	
 	// data
 	var bladesCooldown = 0

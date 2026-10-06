@@ -33,28 +33,25 @@ class TileManaTuner: TileSimpleInventory(), IManaReceiver {
 	override fun updateEntity() {
 		if (worldObj.isRemote) return
 		
-		for (it in AlfheimAPI.tunerIncantations[incantation]) {
+		for (ti in AlfheimAPI.tunerIncantations[incantation]) {
 			resetTimer = 0
 			
 			@Suppress("UNCHECKED_CAST")
-			var target: Any = when (it.type) {
+			val target: Any = when (ti.type) {
 				TunerIncantation.EnumTargetType.BLOCK -> worldObj.getBlock(xCoord, yCoord + 1, zCoord)
-				TunerIncantation.EnumTargetType.ENTITY -> getEntitiesWithinAABB(worldObj, it.clazz as Class<out Entity>, boundingBox().offset(0, 1, 0)).firstOrNull(Entity::isEntityAlive) ?: continue
+				TunerIncantation.EnumTargetType.ENTITY -> getEntitiesWithinAABB(worldObj, ti.clazz as Class<out Entity>, boundingBox().offset(0, 1, 0)).firstOrNull(Entity::isEntityAlive) ?: continue
 				TunerIncantation.EnumTargetType.ITEM -> getEntitiesWithinAABB(worldObj, Entity::class.java, boundingBox().offset(0, 1, 0)).firstOrNull {
-					it.isEntityAlive && (it is EntityItem && it.entityItem?.let { i -> i.stackSize > 0 && i.item != null } == true || it is EntityItemImmortal && it.stack?.let { i -> i.stackSize > 0 && i.item != null } == true)
-				} ?: continue
+					it.isEntityAlive && (it is EntityItem && it.entityItem?.let { i -> i.item != null && i.stackSize > 0 } == true || it is EntityItemImmortal && it.stack?.let { i -> i.item != null && i.stackSize > 0 } == true)
+				}?.run { if (this is EntityItem) entityItem else if (this is EntityItemImmortal) stack else null } ?: continue
 				TunerIncantation.EnumTargetType.TILE -> {
 					val tile = worldObj.getTileEntity(xCoord, yCoord + 1, zCoord) ?: continue
-					if (!tile::class.java.isAssignableFrom(it.clazz)) continue
+					if (!tile::class.java.isAssignableFrom(ti.clazz)) continue
 					tile
 				}
 			}
 			
-			if (target is EntityItem) target = target.entityItem else
-			if (target is EntityItemImmortal) target = target.stack!!
-			
-			if (!it.matches(this, target)) continue
-			if (!it.application(target)) continue
+			if (!ti.matches(this, target)) continue
+			if (!ti.application(target)) continue
 			
 			for (i in 0 until sizeInventory) {
 				val stack = get(i) ?: continue

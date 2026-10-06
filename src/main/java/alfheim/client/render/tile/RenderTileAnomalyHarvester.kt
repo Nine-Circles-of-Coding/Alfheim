@@ -37,7 +37,7 @@ object RenderTileAnomalyHarvester: TileEntitySpecialRenderer() {
 			
 			glTranslatef(0f, -1f, 0f)
 			mc.renderEngine.bindTexture(LibResourceLocations.spreaderMaufFrame)
-			ModelSpreaderFrame.render()
+			ModelSpreaderFrame.renderAll()
 		} else {
 			when (meta) {
 				0 -> Unit

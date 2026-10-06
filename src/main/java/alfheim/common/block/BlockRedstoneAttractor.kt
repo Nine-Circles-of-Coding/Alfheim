@@ -1,7 +1,6 @@
 package alfheim.common.block
 
 import alfheim.common.block.base.*
-import alfheim.common.core.handler.WorkInProgressItemsHandler.WIP
 import alfheim.common.lexicon.AlfheimLexiconData
 import net.minecraft.block.material.*
 import net.minecraft.entity.player.EntityPlayer
@@ -17,8 +16,6 @@ class BlockRedstoneAttractor: BlockMod(Material.rock), ILexiconable {
 		setHardness(2f)
 		setResistance(10f)
 		setStepSound(soundTypeStone)
-		
-		WIP()
 	}
 	
 	override fun canProvidePower() = true

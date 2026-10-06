@@ -164,7 +164,7 @@ object SkyRendererAlfheim: IRenderHandler() {
 		
 		// === Rays
 		mc.renderEngine.bindTexture(textureSkybox)
-		f10 = 20f
+		f10 = 100f
 		a = lowA
 		glPushMatrix()
 		OpenGlHelper.glBlendFunc(GL_SRC_ALPHA, GL_ONE, 1, 0)
@@ -172,7 +172,7 @@ object SkyRendererAlfheim: IRenderHandler() {
 		glRotatef(220f, 1f, 0f, 0f)
 		glColor4f(1f, 1f, 1f, a * (1f - mc.theWorld.rainingStrength))
 		val angles = AlfheimConfigHandler.rainbowPolys
-		val y = 2f
+		var y = 10f
 		val y0 = 0f
 		val uPer = 1f / 360f
 		val anglePer = 360f / angles
@@ -222,7 +222,8 @@ object SkyRendererAlfheim: IRenderHandler() {
 		glPushMatrix()
 		OpenGlHelper.glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, 1, 0)
 		mc.renderEngine.bindTexture(textureRainbow)
-		f10 = 10f
+		f10 = 100f
+		y = 20f
 		var effCelAng1 = celAng
 		if (effCelAng1 > 0.25f) effCelAng1 = 1f - effCelAng1
 		effCelAng1 = 0.25f - min(0.25f, effCelAng1)

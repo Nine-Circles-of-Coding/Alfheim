@@ -192,7 +192,7 @@ object ManaSpreaderExtender {
 		val t = s - 1
 		AngelicaCompat.glTranslatef(0f, -t, 0f)
 		glScalef(s)
-		ModelSpreaderFrame.render()
+		ModelSpreaderFrame.renderAll()
 		s = 1 / s
 		glScalef(s)
 		AngelicaCompat.glTranslatef(0f, t, 0f)

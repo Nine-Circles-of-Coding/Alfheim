@@ -8,7 +8,7 @@ import net.minecraft.world.chunk.IChunkProvider
 import vazkii.botania.common.block.ModBlocks
 import java.util.*
 
-class AlfheimLakeGen(val chunksForLake: Int = 12, val minY: Int = 0, val maxY: Int = 255): IWorldGenerator {
+class AlfheimLakeGen(val chunksForLake: Int = 64, val minY: Int = 0, val maxY: Int = 255): IWorldGenerator {
 	
 	val lakeBlock = Blocks.water!!
 	

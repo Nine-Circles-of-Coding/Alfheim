@@ -21,7 +21,7 @@ import vazkii.botania.common.item.ModItems
 import java.util.*
 import kotlin.math.*
 
-class EntityAlfheimPixie(world: World): EntityFlyingCreature(world), IElementalEntity, IAlfheimMob {
+class EntityAlfheimPixie(world: World?): EntityFlyingCreature(world), IElementalEntity, IAlfheimMob {
 	
 	/** Coordinates of where the pixie spawned.  */
 	private var spawnPosition: ChunkCoordinates? = null

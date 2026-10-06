@@ -34,7 +34,7 @@ object RenderItemSnowSword: IItemRenderer {
 		
 		if (type == EQUIPPED_FIRST_PERSON || type == EQUIPPED) {
 			glRotatef(135f, 0f, 1f, 0f)
-			glTranslatef(-0.7f, 0.4f, -0.15f)
+			glTranslated(-0.7, 0.4, -0.15)
 			glRotatef(if (type == EQUIPPED_FIRST_PERSON) -5f else -15f, 1f, 0f, 0f)
 			
 			data.firstOrNull { it is EntityPlayer }?.let {
@@ -50,6 +50,10 @@ object RenderItemSnowSword: IItemRenderer {
 			glRotatef(-45f, 1f, 1f, 1f)
 			glTranslatef(0f, -1f, 0f)
 			alexsocol.asjlib.glScaled(0.625)
+		}
+
+		if (type == ENTITY) {
+			glTranslatef(0f, 0.25f, 0f)
 		}
 		
 		val maru = stack.displayName.trim().equals("chunchunmaru", true)

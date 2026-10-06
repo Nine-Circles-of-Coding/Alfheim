@@ -146,7 +146,7 @@ object RelicHooks {
 		if (ASJUtilities.isClient)
 			return relicNBTClient.computeIfAbsent("$hostName>>>$statId") { NBTTagCompound() }
 
-		val nbtData = MinecraftServer.getServer().worldServerForDimension(0).customData.nbtData
+		val nbtData = MinecraftServer.getServer().worldServerForDimension(0)?.customData?.nbtData ?: return null
 		val relicNBT = nbtData.tagMap.computeIfAbsent(TAG_RELIC_NBT) { NBTTagCompound() } as NBTTagCompound
 		val userData = relicNBT.tagMap.computeIfAbsent(hostName) { NBTTagCompound() } as NBTTagCompound
 		return userData.tagMap.computeIfAbsent(statId) { NBTTagCompound() } as NBTTagCompound
@@ -165,7 +165,7 @@ object RelicNBTSyncHandler {
 	@Suppress("UNCHECKED_CAST")
 	@SubscribeEvent
 	fun onServerTick(e: ServerTickEvent) {
-		val world = MinecraftServer.getServer().worldServerForDimension(0)
+		val world = MinecraftServer.getServer().worldServerForDimension(0) ?: return
 		if (e.phase != TickEvent.Phase.START || world.totalWorldTime % 100 != 0L) return
 		
 		val relicNBT = (world.customData.nbtData.tagMap.computeIfAbsent(RelicHooks.TAG_RELIC_NBT) { NBTTagCompound() } as NBTTagCompound).tagMap as Map<String, NBTTagCompound>
@@ -184,7 +184,7 @@ object RelicNBTSyncHandler {
 		val player = e.entityLiving as? EntityPlayerMP ?: return
 		
 		if (player.ticksExisted % 20 == 0) run sync@ {
-			val nbtData = MinecraftServer.getServer().worldServerForDimension(0).customData.nbtData
+			val nbtData = MinecraftServer.getServer().worldServerForDimension(0)?.customData?.nbtData ?: return
 			val relicNBT = nbtData.tagMap.computeIfAbsent(RelicHooks.TAG_RELIC_NBT) { NBTTagCompound() } as NBTTagCompound
 			val userData = relicNBT.tagMap.computeIfAbsent(player.commandSenderName) { NBTTagCompound() } as NBTTagCompound
 			val syncMap = HashMap<String, NBTTagCompound>()

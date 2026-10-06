@@ -1005,8 +1005,10 @@ alfheimmisc.teamnotmob=Party member cannot be selected as enemy target.
 alfheimmisc.tgtooltip=Press &b%s&7 to open the Traveller's Gear menu
 alfheimmisc.unknownMaterials=Unknown materials
 alfheimmisc.update=O-oh, it seems you are playing on an outdated version of Alfheim (%s). Perhaps you should update to %s?
-alfheimmisc.watcher.true=Back side only
-alfheimmisc.watcher.false=All sides
+alfheimmisc.watcher.doDelay.true=Prolonged pulse
+alfheimmisc.watcher.doDelay.false=Short pulse
+alfheimmisc.watcher.rsFromAss.true=Back side only
+alfheimmisc.watcher.rsFromAss.false=All sides
 alfheimmisc.wolfblood=You feel the power of the wolf blood course through your veins!
 
 alfheimmisc.panel.esmDisabled=§4Unavailable: ESM is disabled
@@ -1133,6 +1135,10 @@ entity.alfheim.Thrym.name=Thrym
 entity.alfheim.VenusHumanTrap.name=Venus Human Trap
 entity.alfheim.VoidCreeper.name=Manaseal Creeper
 entity.alfheim.WarBanner.name=War Banner
+entity.alfheim.Watcher.name=Polyhedron
+entity.alfheim.Watcher.fire.name=Magmawing Polyhedron
+entity.alfheim.Watcher.ice.name=Icewing Polyhedron
+entity.alfheim.WatcherBlast.name=Polyhedron' Blast
 
 entity.alfheim.priest0.name=Priest of Thor
 entity.alfheim.priest1.name=Priest of Sif

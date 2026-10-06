@@ -17,6 +17,7 @@ object LibRenderIDs {
 	val idHarvester = RenderingRegistry.getNextAvailableRenderId()
 	val idHopper = RenderingRegistry.getNextAvailableRenderId()
 	val idManaAccelerator = RenderingRegistry.getNextAvailableRenderId()
+	val idManaModulator = RenderingRegistry.getNextAvailableRenderId()
 	val idManaReflector = RenderingRegistry.getNextAvailableRenderId()
 	val idManaTuner = RenderingRegistry.getNextAvailableRenderId()
 	val idMultipass = RenderingRegistry.getNextAvailableRenderId()

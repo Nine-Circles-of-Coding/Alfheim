@@ -83,7 +83,7 @@ object ModelYggFlower: ModelBase() {
 	
 	private const val f5 = 0.0625f
 	
-	fun render() {
+	fun renderFlower() {
 		base.render(f5)
 		petal1.render(f5)
 		petal2.render(f5)

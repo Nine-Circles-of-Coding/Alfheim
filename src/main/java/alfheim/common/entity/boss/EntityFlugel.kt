@@ -52,7 +52,7 @@ import java.awt.Rectangle
 import java.util.regex.*
 import kotlin.math.*
 
-class EntityFlugel(world: World): EntityCreature(world), IBotaniaBossWithName, IMob {
+class EntityFlugel(world: World?): EntityCreature(world), IBotaniaBossWithName, IMob {
 	
 	val playersDamage: HashMap<String, Float> = HashMap()
 	

@@ -94,7 +94,7 @@ abstract class BlockDoubleCamo(material: Material = Material.wood, val info: Boo
 		super.breakBlock(world, x, y, z, block, meta)
 	}
 	
-	override fun getDrops(world: World, x: Int, y: Int, z: Int, metadata: Int, fortune: Int) = arrayListOf<ItemStack>()
+	override fun getDrops(world: World, x: Int, y: Int, z: Int, metadata: Int, fortune: Int) = ArrayList<ItemStack>()
 	
 	@Suppress("OVERRIDE_DEPRECATION", "DEPRECATION") // stupid WAILA uses deprecated method -_-
 	override fun getPickBlock(target: MovingObjectPosition?, world: World, x: Int, y: Int, z: Int): ItemStack {

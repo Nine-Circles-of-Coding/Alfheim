@@ -36,7 +36,7 @@ class Message3d(ty: M3d, var data1: Double, var data2: Double, var data3: Double
 				info.thunderTime = data3.I
 			}
 
-			M3d.TOGGLER      -> ClientProxy.toggelModes(data1 > 0, data2.I and 1 > 0, data3.I and 1 > 0, data2.I shr 1 and 1 > 0, data3.I shr 1 and 1 > 0)
+			M3d.TOGGLER      -> ClientProxy.toggleModes(data1 > 0, data2.I and 1 > 0, data3.I and 1 > 0, data2.I shr 1 and 1 > 0, data3.I shr 1 and 1 > 0)
 		}
 	}
 }

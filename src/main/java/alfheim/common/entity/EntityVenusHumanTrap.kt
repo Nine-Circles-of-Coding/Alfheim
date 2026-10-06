@@ -14,7 +14,7 @@ import net.minecraft.util.*
 import net.minecraft.world.*
 import java.util.*
 
-class EntityVenusHumanTrap(world: World): EntityMob(world), IElementalEntity, IKudzuIgnoredEntity {
+class EntityVenusHumanTrap(world: World?): EntityMob(world), IElementalEntity, IKudzuIgnoredEntity {
 	
 	var animationTimerBite = 0
 	

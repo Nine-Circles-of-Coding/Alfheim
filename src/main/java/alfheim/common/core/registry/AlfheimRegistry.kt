@@ -79,6 +79,7 @@ object AlfheimRegistry {
 	private fun registerSpawns() {
 		addAllSpawn(EntityElementalSlime::class.java, AlfheimConfigHandler.elementalSlimeRates, AlfheimConfigHandler.elementalSlimeBiomeBlackList)
 		addAllSpawn(EntityVoidCreeper::class.java, AlfheimConfigHandler.voidCreeperRates, AlfheimConfigHandler.voidCreeperBiomeBlackList)
+		addAllSpawn(EntityWatcher::class.java, AlfheimConfigHandler.watcherRates, AlfheimConfigHandler.watcherBiomeBlackList)
 		
 		if (HELLISH_VACATION) {
 			arrayOf(BiomeBeach, BiomeSandbank, BiomeGenBase.jungle, BiomeGenBase.jungleEdge, BiomeGenBase.jungleHills, BiomeGenBase.beach).forEach {
@@ -162,7 +163,8 @@ object AlfheimRegistry {
 		registerEntity(EntitySurtr::class.java, "Surtr", nextEntityID)
 		registerEntity(EntityThrym::class.java, "Thrym", nextEntityID)
 		registerEntity(EntityVenusHumanTrap::class.java, "VenusHumanTrap", nextEntityID)
-		registerEntity(EntityVoidCreeper::class.java, "VoidCreeper", nextEntityID, 0xcc11d3, 0xfb9bff)
+		registerEntity(EntityVoidCreeper::class.java, "VoidCreeper", nextEntityID, 0xCC11D3, 0xFB9BFF)
+		registerEntity(EntityWatcher::class.java, "Watcher", nextEntityID, 0x7D7D7D, 0x51D975)
 		
 		if (AlfheimConfigHandler.mountEnabled)
 			registerEntity(EntityLolicorn::class.java, "Lolicorn", nextEntityID)
@@ -203,6 +205,7 @@ object AlfheimRegistry {
 		registerEntity(EntityThrownPotion::class.java, "ThrownPotion", nextEntityID)
 		registerEntity(EntityTornado::class.java, "Tornado", nextEntityID)
 		registerEntity(EntityWarBanner::class.java, "WarBanner", nextEntityID)
+		registerEntity(EntityWatcherBlast::class.java, "WatcherBlast", nextEntityID)
 		
 		registerEntity(EntityGleipnir::class.java, "Gleipnir", nextEntityID)
 		registerEntity(EntityMjolnir::class.java, "Mjolnir", nextEntityID)
@@ -271,6 +274,7 @@ object AlfheimRegistry {
 		registerTile<TileKudzuVine>()
 		registerTile<TileManaAccelerator>()
 		registerTile<TileManaInfuser>()
+		registerTile<TileManaModulator>()
 		registerTile<TileManaReflector>()
 		registerTile<TileManaTuner>()
 		registerTile<TilePowerStone>()

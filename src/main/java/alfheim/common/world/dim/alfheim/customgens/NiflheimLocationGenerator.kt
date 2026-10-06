@@ -112,8 +112,8 @@ object NiflheimLocationGenerator: WE_CreateChunkGen() {
 		val world = entity.worldObj
 		val (xOff, zOff) = portalXZ(world)
 		
-		val (x, _, z) = Vector3.fromEntity(entity).sub(xOff, 0, zOff).mf()
-		if (!yobaFunction2d(x, z)) return
+		val (x, _, z) = Vector3.fromEntity(entity).mf()
+		if (!yobaFunction2d(x - xOff, z - zOff)) return
 		
 		val dist = Vector3.vecEntityDistance(Vector3(BlockNiflheimPortal.onlyPortalPosition(world)), entity).F
 		val cold = 0.01f / (dist / 64)

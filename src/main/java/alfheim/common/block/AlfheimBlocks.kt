@@ -103,6 +103,7 @@ object AlfheimBlocks {
 	val manaFluidBlock: Block
 	val manaIce: Block
 	val manaInfuser: Block
+	val manaModulator: Block
 	val manaReflector: Block
 	val manaTuner: Block
 	val nidhoggTooth: Block
@@ -297,6 +298,7 @@ object AlfheimBlocks {
 		manaFluidBlock = BlockManaFluid()
 		manaIce = BlockManaIce()
 		manaInfuser = BlockManaInfuser()
+		manaModulator = BlockManaModulator().WIP()
 		manaReflector = BlockManaReflector()
 		manaTuner = BlockManaTuner()
 		nidhoggTooth = BlockNidhoggTooth()
@@ -323,7 +325,7 @@ object AlfheimBlocks {
 		rainbowWood = BlockRainbowWood()
 		realityAnchor = BlockRealityAnchor()
 		redFlame = BlockRedFlame()
-		redstoneAttractor = BlockRedstoneAttractor()
+		redstoneAttractor = BlockRedstoneAttractor().WIP()
 		redstoneRelay = BlockRedstoneRelay()
 		redStringObserver = BlockRedStringObserver()
 		redStringWatcher = BlockRedStringWatcher()

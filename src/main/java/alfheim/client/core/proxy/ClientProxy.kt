@@ -111,6 +111,7 @@ object ClientProxy : CommonProxy() {
 		RenderingRegistry.registerBlockHandler(RenderBlockGrapeGreen)
 		RenderingRegistry.registerBlockHandler(RenderBlockAnomalyHarvester)
 		RenderingRegistry.registerBlockHandler(RenderBlockManaAccelerator)
+		RenderingRegistry.registerBlockHandler(RenderBlockManaModulator)
 		RenderingRegistry.registerBlockHandler(RenderBlockManaReflector)
 		RenderingRegistry.registerBlockHandler(RenderBlockManaTuner)
 		RenderingRegistry.registerBlockHandler(RenderBlockNidhoggTooth)
@@ -140,6 +141,7 @@ object ClientProxy : CommonProxy() {
 		ClientRegistry.bindTileEntitySpecialRenderer(TileItemDisplay::class.java, RenderTileItemDisplay)
 		ClientRegistry.bindTileEntitySpecialRenderer(TileItemFrame::class.java, RenderTileItemFrame)
 		ClientRegistry.bindTileEntitySpecialRenderer(TileManaAccelerator::class.java, RenderTileManaAccelerator)
+		ClientRegistry.bindTileEntitySpecialRenderer(TileManaModulator::class.java, RenderTileManaModulator)
 		ClientRegistry.bindTileEntitySpecialRenderer(TileManaReflector::class.java, RenderTileManaReflector)
 		ClientRegistry.bindTileEntitySpecialRenderer(TileManaTuner::class.java, RenderTileManaTuner)
 		ClientRegistry.bindTileEntitySpecialRenderer(TilePowerStone::class.java, RenderTilePowerStone)
@@ -195,6 +197,8 @@ object ClientProxy : CommonProxy() {
 		RenderingRegistry.registerEntityRenderingHandler(EntityElvenChakram::class.java, RenderEntityElvenChakram)
 		RenderingRegistry.registerEntityRenderingHandler(EntityVoidCreeper::class.java, RenderEntityManaCreeper)
 		RenderingRegistry.registerEntityRenderingHandler(EntityWarBanner::class.java, RenderEntityWarBanner)
+		RenderingRegistry.registerEntityRenderingHandler(EntityWatcher::class.java, RenderEntityWatcher)
+		RenderingRegistry.registerEntityRenderingHandler(EntityWatcherBlast::class.java, RenderEntityWatcherBlast)
 		RenderingRegistry.registerEntityRenderingHandler(FakeLightning::class.java, RenderFakeLightning)
 		
 		RenderingRegistry.registerBlockHandler(RenderBlockColoredDoubleGrass)
@@ -207,6 +211,7 @@ object ClientProxy : CommonProxy() {
 		if (!AlfheimConfigHandler.minimalGraphics) {
 			MinecraftForgeClient.registerItemRenderer(AlfheimItems.mjolnir, RenderItemMjolnir)
 			MinecraftForgeClient.registerItemRenderer(AlfheimItems.snowSword, RenderItemSnowSword)
+			MinecraftForgeClient.registerItemRenderer(AlfheimItems.volcanoMace, RenderItemVolcanoMace)
 			ClientRegistry.bindTileEntitySpecialRenderer(TileTreeBerry::class.java, RenderTileTreeBerry)
 		}
 	}
@@ -284,7 +289,7 @@ object ClientProxy : CommonProxy() {
 	
 	override fun doParticle() = if (!ConfigHandler.useVanillaParticleLimiter) true else Math.random() < 1f - 0.4f * mc.gameSettings.particleSetting
 	
-	fun toggelModes(b: Boolean, esm: Boolean, mmo: Boolean, esmOld: Boolean, mmoOld: Boolean) {
+	fun toggleModes(b: Boolean, esm: Boolean, mmo: Boolean, esmOld: Boolean, mmoOld: Boolean) {
 		MinecraftForge.EVENT_BUS.post(AlfheimModeChangedEvent(esm, mmo, esmOld, mmoOld))
 		
 		if (b)

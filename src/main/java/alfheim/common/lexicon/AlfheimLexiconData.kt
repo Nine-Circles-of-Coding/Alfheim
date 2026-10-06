@@ -11,7 +11,6 @@ import alfheim.api.spell.SpellBase
 import alfheim.client.core.handler.CardinalSystemClient.PlayerSegmentClient
 import alfheim.common.achievement.AlfheimAchievements
 import alfheim.common.block.*
-import alfheim.common.block.AlfheimBlocks.redStringObserver
 import alfheim.common.block.tile.*
 import alfheim.common.core.handler.AlfheimConfigHandler
 import alfheim.common.core.handler.CardinalSystem.KnowledgeSystem.Knowledge
@@ -850,7 +849,7 @@ object AlfheimLexiconData {
 		
 		redstoneRelay.setLexiconPages(PageText("0"), PageText("1"), PageManaInfusionRecipe("2", AlfheimRecipes.recipeRedstoneRelay))
 		
-		redStringObserver.setLexiconPages(PageText("0"), PageCraftingRecipe("1", AlfheimRecipes.recipeRedStringObserver))
+		redStringObserver.setLexiconPages(PageText("0"), PageText("1"), PageCraftingRecipe("2", AlfheimRecipes.recipeRedStringObserver))
 		
 		redStringWatcher.setLexiconPages(PageText("0"), PageCraftingRecipe("1", AlfheimRecipes.recipeRedStringWatcher))
 		

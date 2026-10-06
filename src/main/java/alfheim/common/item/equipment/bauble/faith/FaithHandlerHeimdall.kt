@@ -88,15 +88,15 @@ object FaithHandlerHeimdall: IFaithHandler {
 				if (block is IFluidBlock) continue
 				
 				if (block.isAir(world, x + i, y, z + k) || block.isReplaceable(world, x + i, y, z + k)) {
-					world.setBlock(x + i, y, z + k, ModBlocks.bifrost)
+					if (!world.setBlock(x + i, y, z + k, ModBlocks.bifrost)) continue
 					
-					val tileBifrost = world.getTileEntity(x + i, y, z + k) as TileBifrost
+					val tileBifrost = world.getTileEntity(x + i, y, z + k) as? TileBifrost ?: continue
 					
 					tileBifrost.ticks = 5
 					player.fallDistance = 0f
 					ManaItemHandler.requestManaExact(emblem, player, 10, true)
 				} else if (block == ModBlocks.bifrost) {
-					val tileBifrost = world.getTileEntity(x + i, y, z + k) as TileBifrost
+					val tileBifrost = world.getTileEntity(x + i, y, z + k) as? TileBifrost ?: continue
 					
 					if (tileBifrost.ticks < 2) {
 						tileBifrost.ticks = 5

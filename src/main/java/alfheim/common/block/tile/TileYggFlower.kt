@@ -11,7 +11,7 @@ import net.minecraft.nbt.NBTTagCompound
 class TileYggFlower: TileImmobile() {
 	
 	val hasFruit
-		get() = xCoord == 2 && yCoord == 226 && zCoord == -45 && worldObj?.provider?.dimensionId == -105 && worldObj.totalWorldTime >= fruitRespawnTime
+		get() = xCoord == 2 && yCoord == 227 && zCoord == -45 && worldObj?.provider?.dimensionId == -105 && worldObj.totalWorldTime >= fruitRespawnTime
 	
 	var fruitRespawnTime = 0L
 	
@@ -31,6 +31,8 @@ class TileYggFlower: TileImmobile() {
 		val fruit = EntityItem(worldObj, x, y, z, ElvenResourcesMetas.YggFruit.stack)
 		fruit.setMotion(0.0)
 		fruit.spawn()
+
+		ASJUtilities.dispatchTEToNearbyPlayers(this)
 		
 		return true
 	}

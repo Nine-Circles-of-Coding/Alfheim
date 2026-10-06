@@ -104,26 +104,28 @@ object ModelSimpleManaAccelerator: ModelBase() {
 	}
 	
 	fun renderAll() {
-		shape17.render(0.0625f)
-		shape3.render(0.0625f)
-		shape9.render(0.0625f)
-		shape16.render(0.0625f)
-		shape5.render(0.0625f)
-		shape4.render(0.0625f)
-		shape6.render(0.0625f)
-		shape7.render(0.0625f)
-		shape8.render(0.0625f)
-		shape12.render(0.0625f)
-		shape14.render(0.0625f)
-		shape20.render(0.0625f)
-		shape11.render(0.0625f)
-		shape21.render(0.0625f)
-		shape2.render(0.0625f)
-		shape10.render(0.0625f)
-		shape15.render(0.0625f)
-		shape13.render(0.0625f)
-		shape18.render(0.0625f)
-		shape19.render(0.0625f)
+		val f5 = 0.0625f
+		
+		shape17.render(f5)
+		shape3.render(f5)
+		shape9.render(f5)
+		shape16.render(f5)
+		shape5.render(f5)
+		shape4.render(f5)
+		shape6.render(f5)
+		shape7.render(f5)
+		shape8.render(f5)
+		shape12.render(f5)
+		shape14.render(f5)
+		shape20.render(f5)
+		shape11.render(f5)
+		shape21.render(f5)
+		shape2.render(f5)
+		shape10.render(f5)
+		shape15.render(f5)
+		shape13.render(f5)
+		shape18.render(f5)
+		shape19.render(f5)
 	}
 	
 	/**

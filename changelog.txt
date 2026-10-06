@@ -1,19 +1,14 @@
 Innovations:
- New enemies spawned by flowering kudzu mutation
- Red Stringed Observer and Watcher blocks to detect block changes/updates
- WIP redstone attractor block to redirect redstone
- Frozen Mana block
- Snowy seeds to spread snowy grass
- Softlock achievement
- Split config into two files for core and fml mods
- Config to entirely disable mounts
- Config to balance yggdrasil fruit respawn rate
- Katana now has slight bend
+ Polyhedron mob
+ Dimension blacklist for Botania flower and mushroom generation
+ Lowered lakes freq in Alfheim worldgen
+ 3D model for Volcano Mace
 
 Fixes:
- Conflict with GTNH Botania fork
- Pure daisy now requires water source blocks to make snow
- Several Flugels per single player could be spawned with several eyes
- Server error with Akashic Records
- CMEs from redstone rod/relay
- Fenrir sometimes falling through floor due to server desync
+ Red stringed watcher
+ Animated torch sync
+ Mobs placed in spawners
+ Spreaders loosing shot burst on chunk reload
+ Giant flowers generating in wrong places 
+ Sky rays and rainbow jiggle on walk
+ Some crashes

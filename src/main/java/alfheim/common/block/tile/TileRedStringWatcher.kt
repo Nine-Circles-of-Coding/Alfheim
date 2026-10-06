@@ -11,6 +11,8 @@ import vazkii.botania.common.block.tile.string.*
 class TileRedStringWatcher: TileRedString() {
 	
 	var blockAt = Blocks.air!!
+	var delay = false
+	var doDelay = false
 	var metaAt = 0
 	var rsFromAss = false
 	
@@ -41,7 +43,11 @@ class TileRedStringWatcher: TileRedString() {
 		val newMeta = getMetaAtBinding()
 		
 		if (getBlockMetadata() and 8 != 0) {
-			worldObj.setBlockMetadataWithNotify(xCoord, yCoord, zCoord, blockMetadata and 7, 3)
+			if (delay)
+				delay = false
+			else
+				worldObj.setBlockMetadataWithNotify(xCoord, yCoord, zCoord, blockMetadata and 7, 3)
+			
 			return
 		}
 		
@@ -50,7 +56,8 @@ class TileRedStringWatcher: TileRedString() {
 		blockAt = newBlock
 		metaAt = newMeta
 		
-		worldObj.setBlockMetadataWithNotify(xCoord, yCoord, zCoord, getBlockMetadata() or 8, 3)
+		worldObj.setBlockMetadataWithNotify(xCoord, yCoord, zCoord, blockMetadata or 8, 3)
+		if (doDelay) delay = true
 	}
 	
 	fun getMetaAtBinding(): Int {
@@ -62,6 +69,7 @@ class TileRedStringWatcher: TileRedString() {
 	
 	override fun writeCustomNBT(nbt: NBTTagCompound) {
 		nbt.setString("blockAt", GameRegistry.findUniqueIdentifierFor(blockAt).toString())
+		nbt.setBoolean("doDelay", doDelay)
 		nbt.setInteger("metaAt", metaAt)
 		nbt.setBoolean("rsFromAss", rsFromAss)
 	}
@@ -71,7 +79,8 @@ class TileRedStringWatcher: TileRedString() {
 			val (modid, name) = nbt.getString("blockAt").split(':')
 			blockAt = GameRegistry.findBlock(modid, name)
 		}
-		
+
+		doDelay = nbt.getBoolean("doDelay")
 		metaAt = nbt.getInteger("metaAt")
 		rsFromAss = nbt.getBoolean("rsFromAss")
 	}

@@ -28,7 +28,7 @@ import net.minecraft.world.World
 import java.awt.Rectangle
 import java.util.*
 
-class EntitySurtr(world: World): EntityPrimalBoss(world), IMuspelheimEntity {
+class EntitySurtr(world: World?): EntityPrimalBoss(world), IMuspelheimEntity {
 	
 	override val whirlParticleSet = 1
 	override val arenaName = "Surtr"

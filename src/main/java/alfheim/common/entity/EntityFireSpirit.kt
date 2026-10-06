@@ -25,7 +25,7 @@ import vazkii.botania.common.Botania
 import vazkii.botania.common.item.ModItems
 import kotlin.math.*
 
-class EntityFireSpirit(world: World): EntityLiving(world), IMuspelheimEntity {
+class EntityFireSpirit(world: World?): EntityLiving(world), IMuspelheimEntity {
 	
 	var timer = 0
 	
@@ -228,7 +228,7 @@ class EntityFireSpirit(world: World): EntityLiving(world), IMuspelheimEntity {
 		}
 	}
 	
-	override fun getCommandSenderName() = StatCollector.translateToLocal("entity.${EntityList.getEntityString(this) ?: "generic"}${if (master) ".greater" else ""}.name")!!
+	override fun getCommandSenderName() = StatCollector.translateToLocal("entity.${EntityList.getEntityString(this)}${if (master) ".greater" else ""}.name")!!
 	
 	override fun canDespawn() = false
 	

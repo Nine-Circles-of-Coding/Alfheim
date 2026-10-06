@@ -84,8 +84,8 @@ object ModelSpreaderFrame: ModelBase() {
 		setRotateAngle(cubeHole11, 1.5707964f, 0.0f, 0.0f)
 	}
 	
-	fun render() {
-		val f5 = 1f / 16f
+	fun renderAll() {
+		val f5 = 0.0625f
 		
 		cubeHole1.render(f5)
 		cubeHole2.render(f5)

@@ -445,21 +445,21 @@ class EntityFireSpirit(world: World?): EntityLiving(world), IMuspelheimEntity {
 		
 		@SubscribeEvent
 		fun onLivingUpdate(e: LivingEvent.LivingUpdateEvent) {
-			if (e.entityLiving.entityData.getBoolean(TAG_RITUAL_SUMMONED))
+			if (e.entityLiving.customEntityData?.getBoolean(TAG_RITUAL_SUMMONED) == true)
 				e.entityLiving.activePotionsMap.keys.removeAll { it != AlfheimConfigHandler.potionIDSoulburn }
 		}
 		
 		// disable friendly-fire for ritual summoned entities
 		@SubscribeEvent
 		fun onLivingAttacked(e: LivingAttackEvent) {
-			if (e.entityLiving.entityData.getBoolean(TAG_RITUAL_SUMMONED)) {
-				e.isCanceled = e.source.isExplosion || e.source.isFireDamage || e.source.damageType == DamageSource.fall.damageType || e.source.entity?.entityData?.getBoolean(TAG_RITUAL_SUMMONED) == true
+			if (e.entityLiving.customEntityData?.getBoolean(TAG_RITUAL_SUMMONED) == true) {
+				e.isCanceled = e.source.isExplosion || e.source.isFireDamage || e.source.damageType == DamageSource.fall.damageType || e.source.entity?.customEntityData?.getBoolean(TAG_RITUAL_SUMMONED) == true
 			}
 		}
 		
 		@SubscribeEvent
 		fun onDrops(e: LivingDropsEvent) {
-			if (e.entityLiving.entityData.getBoolean(TAG_RITUAL_SUMMONED)) e.isCanceled = true
+			if (e.entityLiving.customEntityData?.getBoolean(TAG_RITUAL_SUMMONED) == true) e.isCanceled = true
 		}
 	}
 }

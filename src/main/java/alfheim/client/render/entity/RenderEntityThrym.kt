@@ -125,6 +125,7 @@ object RenderEntityThrym: RenderBiped(ModelEntityThrym, 2f) {
 	
 	@SubscribeEvent
 	fun onWorldLastRender(e: RenderWorldLastEvent) {
+		if (domes.isEmpty()) return
 		val iterator = domes.keys.iterator()
 		glColor4f(0f, 0.5f, 0.75f, 0.75f)
 		iterator.onEach { pos ->

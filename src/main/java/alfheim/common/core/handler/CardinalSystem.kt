@@ -937,8 +937,11 @@ object CardinalSystem {
 		}
 		
 		fun tick() {
+			if (tsAreas.isEmpty()) return
 			var tsa: TimeStopArea
-			for ((dim, tsas) in tsAreas) {
+			val dimIter = tsAreas.entries.iterator()
+			while (dimIter.hasNext()) {
+				val (dim, tsas) = dimIter.next()
 				val i = tsas.iterator()
 				while (i.hasNext()) {
 					tsa = i.next()
@@ -947,11 +950,14 @@ object CardinalSystem {
 						NetworkService.sendToDim(Message1d(M1d.TIME_STOP_REMOVE, tsa.id.D), dim)
 					}
 				}
+				if (tsas.isEmpty()) dimIter.remove()
 			}
 		}
 		
 		fun affected(e: Entity?): Boolean {
-			if (e == null) return false
+			if (e == null || tsAreas.isEmpty()) return false
+			val areas = tsAreas[e.dimension]
+			if (areas == null || areas.isEmpty()) return false
 			
 			val ev = TimeStopEntityCheckEvent(e)
 			if (MinecraftForge.EVENT_BUS.post(ev)) return ev.result
@@ -960,7 +966,7 @@ object CardinalSystem {
 			
 			if (e is ITimeStopSpecific && e.isImmune) return false
 			
-			for (tsa in tsAreas[e.dimension] ?: return false) {
+			for (tsa in areas) {
 				if (Vector3.vecEntityDistance(tsa.pos, e) < SpellTimeStop.radius) {
 					if (e is ITimeStopSpecific && e.affectedBy(tsa.uuid)) return true
 					

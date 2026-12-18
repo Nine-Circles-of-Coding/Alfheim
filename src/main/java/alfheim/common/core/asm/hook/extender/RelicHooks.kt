@@ -175,7 +175,8 @@ object RelicNBTSyncHandler {
 			relics.tagMap.forEach { (statId, nbt) -> syncMap["$username>>>$statId"] = nbt as NBTTagCompound }
 		}
 		
-		NetworkService.sendToAll(MessageRelicNBTSync(syncMap))
+		if (syncMap.isNotEmpty())
+			NetworkService.sendToAll(MessageRelicNBTSync(syncMap))
 	}
 	
 	@SubscribeEvent
@@ -187,6 +188,7 @@ object RelicNBTSyncHandler {
 			val nbtData = MinecraftServer.getServer().worldServerForDimension(0)?.customData?.nbtData ?: return
 			val relicNBT = nbtData.tagMap.computeIfAbsent(RelicHooks.TAG_RELIC_NBT) { NBTTagCompound() } as NBTTagCompound
 			val userData = relicNBT.tagMap.computeIfAbsent(player.commandSenderName) { NBTTagCompound() } as NBTTagCompound
+			if (userData.tagMap.isEmpty()) return@sync
 			val syncMap = HashMap<String, NBTTagCompound>()
 			userData.tagMap.forEach { (statId, nbt) -> syncMap["${player.commandSenderName}>>>$statId"] = nbt as NBTTagCompound }
 			val (x, y, z) = Vector3.fromEntity(player)

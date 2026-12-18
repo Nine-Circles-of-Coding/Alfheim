@@ -25,6 +25,7 @@ import net.minecraftforge.common.util.*
 import org.lwjgl.opengl.GL11.*
 import vazkii.botania.common.item.equipment.bauble.*
 import java.awt.*
+import java.lang.ref.WeakReference
 
 // improved version of redstone activator from RandomThings mod
 // a lot of shit is going here don't ask me
@@ -199,6 +200,7 @@ class ItemRedstoneRod: ItemMod("RodRedstone") {
 open class RedstoneSignalHandler(datakey: String = ID): WorldSavedData(datakey) {
 	
 	var redstoneSignals = HashSet<RedstoneSignal>()
+	private var needsEmptySync = false
 	
 	private fun updatePosition(world: World, x: Int, y: Int, z: Int) {
 		val block = world.getBlock(x, y, z)
@@ -212,6 +214,8 @@ open class RedstoneSignalHandler(datakey: String = ID): WorldSavedData(datakey) 
 			val signal = RedstoneSignal(worldObj.provider.dimensionId, x, y, z, duration, strength, type)
 			if (signal in redstoneSignals) redstoneSignals.remove(signal)
 			redstoneSignals.add(signal)
+			needsEmptySync = true
+			markDirty()
 			updatePosition(worldObj, x, y, z)
 			true
 		} else {
@@ -221,6 +225,14 @@ open class RedstoneSignalHandler(datakey: String = ID): WorldSavedData(datakey) 
 	
 	@Synchronized
 	open fun tick() {
+		if (redstoneSignals.isEmpty()) {
+			if (needsEmptySync) {
+				needsEmptySync = false
+				NetworkService.sendToAll(MessageRedstoneSignalsSync(redstoneSignals))
+			}
+			return
+		}
+		
 		// CMEs are amazing (c) Vazkii
 		redstoneSignals.toMutableSet().forEach { rs ->
 			val (dim, x, y, z) = rs
@@ -229,16 +241,24 @@ open class RedstoneSignalHandler(datakey: String = ID): WorldSavedData(datakey) 
 			if (!rs.tick()) return@forEach
 			
 			redstoneSignals.remove(rs)
+			markDirty()
 			updatePosition(world, x, y, z)
 		}
 		
+		needsEmptySync = redstoneSignals.isNotEmpty()
 		NetworkService.sendToAll(MessageRedstoneSignalsSync(redstoneSignals))
 	}
 	
 	@Synchronized
 	open fun getPower(world: World, x: Int, y: Int, z: Int): Pair<Int, EnumRedstoneType> {
-		val signal = redstoneSignals.firstOrNull { (dim, sx, sy, sz) -> dim == world.provider.dimensionId && x == sx && sy == y && sz == z } ?: return 0 to EnumRedstoneType.NONE
-		return signal.strength to signal.type
+		if (redstoneSignals.isEmpty()) return NO_POWER
+		val dimId = world.provider.dimensionId
+		for (rs in redstoneSignals) {
+			if (rs.dimension == dimId && rs.x == x && rs.y == y && rs.z == z) {
+				return rs.strength to rs.type
+			}
+		}
+		return NO_POWER
 	}
 	
 	@Synchronized
@@ -248,6 +268,7 @@ open class RedstoneSignalHandler(datakey: String = ID): WorldSavedData(datakey) 
 		repeat(list.tagCount()) {
 			redstoneSignals.add(RedstoneSignal.readFromNBT(list.getCompoundTagAt(it)))
 		}
+		needsEmptySync = redstoneSignals.isNotEmpty()
 	}
 	
 	@Synchronized
@@ -262,6 +283,9 @@ open class RedstoneSignalHandler(datakey: String = ID): WorldSavedData(datakey) 
 	companion object {
 		
 		const val ID = "${ModInfo.MODID}_RedstoneSignalHandler"
+		val NO_POWER = 0 to EnumRedstoneType.NONE
+		private var cachedOverworld: WeakReference<World>? = null
+		private var cachedHandler: RedstoneSignalHandler? = null
 		
 		init {
 			eventFML()
@@ -271,6 +295,9 @@ open class RedstoneSignalHandler(datakey: String = ID): WorldSavedData(datakey) 
 			val server = FMLCommonHandler.instance().minecraftServerInstance ?: return RedstoneSignalHandlerClient
 			val overWorld = server.worldServers.getOrElse(0) { return RedstoneSignalHandlerDummy }
 			
+			val cached = cachedHandler
+			if (cached != null && cachedOverworld?.get() === overWorld) return cached
+			
 			var handler = overWorld.mapStorage.loadData(RedstoneSignalHandler::class.java, ID) as RedstoneSignalHandler?
 			
 			if (handler == null) {
@@ -278,6 +305,8 @@ open class RedstoneSignalHandler(datakey: String = ID): WorldSavedData(datakey) 
 				overWorld.mapStorage.setData(ID, handler)
 			}
 			
+			cachedOverworld = WeakReference(overWorld)
+			cachedHandler = handler
 			return handler
 		}
 		
@@ -287,8 +316,6 @@ open class RedstoneSignalHandler(datakey: String = ID): WorldSavedData(datakey) 
 				get().tick()
 		}
 	}
-	
-	override fun isDirty() = true
 }
 
 object RedstoneSignalHandlerClient: RedstoneSignalHandler("$ID-Client")
@@ -296,7 +323,7 @@ object RedstoneSignalHandlerClient: RedstoneSignalHandler("$ID-Client")
 object RedstoneSignalHandlerDummy: RedstoneSignalHandler("$ID-Dummy") {
 	override fun addSignal(worldObj: World, x: Int, y: Int, z: Int, duration: Int, strength: Int, type: EnumRedstoneType) = false
 	override fun tick() = Unit
-	override fun getPower(world: World, x: Int, y: Int, z: Int) = 0 to EnumRedstoneType.NONE
+	override fun getPower(world: World, x: Int, y: Int, z: Int) = NO_POWER
 	override fun isDirty() = false
 	override fun readFromNBT(nbt: NBTTagCompound) = Unit
 	override fun writeToNBT(nbt: NBTTagCompound) = Unit

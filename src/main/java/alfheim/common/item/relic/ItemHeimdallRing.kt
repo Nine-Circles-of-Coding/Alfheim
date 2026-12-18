@@ -35,6 +35,7 @@ class ItemHeimdallRing: ItemRelicBauble("HeimdallRing") {
 		if (RagnarokHandler.blockedPowers[4]) return
 		
 		val player = e.entityLiving as? EntityPlayer ?: return
+		if (player.heldItem?.item !== Items.ender_eye) return
 		getHeimdallRing(player) ?: return
 		
 		leadToDungeon(player)
@@ -49,14 +50,26 @@ class ItemHeimdallRing: ItemRelicBauble("HeimdallRing") {
 		VisualEffectHandler.sendPacket(VisualEffectHandlerClient.VisualEffects.WISP, player.dimension, player.posX, player.posY, player.posZ, color.red / 255.0, color.green / 255.0, color.blue / 255.0, 1.0, m.x, m.y, m.z, 1.0)
 	}
 	
+	private var cachedClientPlayerTick = -1
+	private var cachedClientPlayerId = -1
+	private var cachedClientHasRing = false
+	
 	@SubscribeEvent
 	fun trackEntities(e: LivingEvent.LivingUpdateEvent) {
 		if (RagnarokHandler.blockedPowers[4]) return
 		
 		if (ASJUtilities.isServer) return
-		if (e.entity === mc.thePlayer) return
+		val player = mc.thePlayer ?: return
+		if (e.entity === player) return
 		
-		if (getHeimdallRing(mc.thePlayer) == null) return
+		val tick = player.ticksExisted
+		val id = player.entityId
+		if (tick != cachedClientPlayerTick || id != cachedClientPlayerId) {
+			cachedClientPlayerTick = tick
+			cachedClientPlayerId = id
+			cachedClientHasRing = getHeimdallRing(player) != null
+		}
+		if (!cachedClientHasRing) return
 		
 		val color = when (e.entity) {
 			is IBossDisplayData -> Color.magenta

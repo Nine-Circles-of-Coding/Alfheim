@@ -249,15 +249,20 @@ object LeashingHandler {
 	const val TAG_LEASHED = "$PREFIX.leashedTo"
 	
 	val EntityLivingBase.isLeashed: Boolean
-		get() = entityData.hasKey(TAG_LEASHED)
+		get() = customEntityData?.hasKey(TAG_LEASHED) == true
 	
 	var EntityLivingBase.leashedTo: EntityPlayer?
-		get() =
-			worldObj.getPlayerEntityByName(entityData.getString(TAG_LEASHED))
+		get() {
+			val data = customEntityData ?: return null
+			if (!data.hasKey(TAG_LEASHED)) return null
+			val name = data.getString(TAG_LEASHED)
+			if (name.isEmpty()) return null
+			return worldObj?.getPlayerEntityByName(name)
+		}
 
 		set(player) {
 			if (player == null) {
-				entityData.removeTag(TAG_LEASHED)
+				customEntityData?.removeTag(TAG_LEASHED)
 				
 				if (ASJUtilities.isServer)
 					NetworkService.sendToAll(MessageGleipnirLeash(entityId.toString(), ""))
@@ -380,8 +385,7 @@ object LeashingHandler {
 	@SideOnly(Side.CLIENT)
 	fun isBoundInRender(flag: Boolean, entity: Entity, camera: ICamera): Boolean {
 		if (flag || entity !is EntityLivingBase) return flag
-		return if (entity.isLeashed && entity.leashedTo != null)
-			camera.isBoundingBoxInFrustum(entity.leashedTo!!.boundingBox)
-		else false
+		val player = entity.leashedTo ?: return false
+		return camera.isBoundingBoxInFrustum(player.boundingBox)
 	}
 }

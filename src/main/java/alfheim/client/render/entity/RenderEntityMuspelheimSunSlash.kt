@@ -36,6 +36,7 @@ object RenderEntityMuspelheimSunSlash: Render() {
 	
 	@SubscribeEvent
 	fun renderQueue(e: RenderWorldLastEvent) {
+		if (renderQueue.isEmpty()) return
 		interpolatedTranslationReverse(mc.thePlayer)
 		renderQueue.keys.removeAll { mc.theWorld.getEntityByID(it) == null }
 		renderQueue.values.forEach(::renderEntry)

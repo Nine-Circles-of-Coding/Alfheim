@@ -302,19 +302,32 @@ object EventHandlerClient {
 	}
 	
 	fun renderParticles(ticks: Double) {
+		val hasFeathers = EntityFeatherFx.renderQueue.isNotEmpty()
+		val hasBlood = EntityBloodFx.renderQueue.isNotEmpty()
+		val hasVoxels = EntityVoxelFX.renderQueue.isNotEmpty()
+		if (!hasFeathers && !hasBlood && !hasVoxels) return
+		
 		mc.entityRenderer.enableLightmap(ticks)
 		RenderHelper.disableStandardItemLighting()
 		glColor4f(1f, 1f, 1f, 1f)
 		glDepthMask(false)
 		glEnable(GL_BLEND)
 		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
-		mc.mcProfiler.startSection("wingParticles")
-		EntityFeatherFx.renderQueue()
-		mc.mcProfiler.endStartSection("bloodParticles")
-		EntityBloodFx.renderQueue()
-		mc.mcProfiler.endStartSection("voxelParticles")
-		EntityVoxelFX.renderQueue()
-		mc.mcProfiler.endSection()
+		if (hasFeathers) {
+			mc.mcProfiler.startSection("wingParticles")
+			EntityFeatherFx.renderQueue()
+			mc.mcProfiler.endSection()
+		}
+		if (hasBlood) {
+			mc.mcProfiler.startSection("bloodParticles")
+			EntityBloodFx.renderQueue()
+			mc.mcProfiler.endSection()
+		}
+		if (hasVoxels) {
+			mc.mcProfiler.startSection("voxelParticles")
+			EntityVoxelFX.renderQueue()
+			mc.mcProfiler.endSection()
+		}
 		glDisable(GL_BLEND)
 		glDepthMask(true)
 		mc.entityRenderer.disableLightmap(ticks)

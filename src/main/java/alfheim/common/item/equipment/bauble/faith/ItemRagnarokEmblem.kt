@@ -386,7 +386,7 @@ class ItemRagnarokEmblem: ItemBauble("aesirEmblemWeak"), IBaubleRender, IManaDis
 		fun stealFromVillagers(e: PlayerInteractAdequateEvent.RightClick) {
 			val target = e.entity as? EntityVillager ?: return
 			if (e.player.heldItem != null || !e.player.isSneaking) return
-			if (target.entityData.getBoolean(TAG_STOLEN)) return
+			if (target.customEntityData?.getBoolean(TAG_STOLEN) == true) return
 			if (getEmblem(e.player) == null) return
 			
 			val stack = if (target.isChild) ElvenResourcesMetas.ElvenWeed.stack else ItemStack(Items.emerald)
@@ -399,9 +399,10 @@ class ItemRagnarokEmblem: ItemBauble("aesirEmblemWeak"), IBaubleRender, IManaDis
 		@SubscribeEvent
 		fun restoreStolenVillager(e: LivingEvent.LivingUpdateEvent) {
 			val target = e.entity as? EntityVillager ?: return
-			if (!target.entityData.getBoolean(TAG_STOLEN)) return
+			if (target.worldObj.isRemote) return
+			if (target.customEntityData?.getBoolean(TAG_STOLEN) != true) return
 			if (target.worldObj.rand.nextInt(10000) != 0) return
-			target.entityData.setBoolean(TAG_STOLEN, false)
+			target.customEntityData?.setBoolean(TAG_STOLEN, false)
 		}
 		
 		private var ItemStack.HEIMDAL

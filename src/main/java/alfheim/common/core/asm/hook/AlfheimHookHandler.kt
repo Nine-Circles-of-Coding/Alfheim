@@ -151,6 +151,7 @@ import vazkii.botania.common.item.rod.*
 import vazkii.botania.common.lib.*
 import java.awt.*
 import java.util.*
+import java.util.concurrent.CopyOnWriteArrayList
 import java.util.regex.*
 import kotlin.math.*
 import vazkii.botania.common.core.helper.Vector3 as Bector3
@@ -1865,11 +1866,47 @@ object AlfheimHookHandler {
 	@JvmStatic
 	fun getDigSpeed(item: ItemPickaxe, stack: ItemStack?, block: Block) = item.func_150913_i().efficiencyOnProperMaterial
 	
+	private val multicollidableByWorld = Collections.synchronizedMap(WeakHashMap<World, CopyOnWriteArrayList<Entity>>())
+	
+	@Volatile
+	private var hasAnyMulticollidable = false
+	
+	@JvmStatic
+	@Hook(injectOnExit = true)
+	fun onEntityAdded(world: World, entity: Entity) {
+		if (entity is IMulticollidableEntity) {
+			val list = synchronized(multicollidableByWorld) {
+				multicollidableByWorld.getOrPut(world) { CopyOnWriteArrayList() }
+			}
+			if (!list.contains(entity)) list.add(entity)
+			hasAnyMulticollidable = true
+		}
+	}
+	
+	@JvmStatic
+	@Hook(injectOnExit = true)
+	fun onEntityRemoved(world: World, entity: Entity) {
+		if (entity is IMulticollidableEntity) {
+			synchronized(multicollidableByWorld) {
+				val list = multicollidableByWorld[world] ?: return
+				list.remove(entity)
+				if (list.isEmpty()) {
+					multicollidableByWorld.remove(world)
+					hasAnyMulticollidable = multicollidableByWorld.isNotEmpty()
+				}
+			}
+		}
+	}
+	
 	@JvmStatic
 	@Hook(injectOnExit = true, priority = HookPriority.HIGH)
 	fun getCollidingBoundingBoxes(world: World, entity: Entity?, bb: AxisAlignedBB?, @ReturnValue result: MutableList<AxisAlignedBB?>): List<AxisAlignedBB?> {
 		bb ?: return result
+		if (!hasAnyMulticollidable) return result
 		if (ASJUtilities.isClient && entity is EntityFX) return result
+		
+		val candidates = multicollidableByWorld[world]
+		if (candidates == null || candidates.isEmpty()) return result
 		
 		val prevMR = World.MAX_ENTITY_RADIUS
 		World.MAX_ENTITY_RADIUS = EntityFloatingIsland.MAX_ISLAND_RADIUS.D
@@ -1889,25 +1926,40 @@ object AlfheimHookHandler {
 		return if (AlfheimPreConfigHandler.overrideCoFHCollisionCheck) world.getCollidingBoundingBoxes(entity, bb) else null
 	}
 	
+	private const val TAG_PREV_STEP_HEIGHT = "${ModInfo.MODID}.prevStepHeight"
+	
+	private fun findContainingFloatingIsland(world: World, host: Entity): EntityFloatingIsland? {
+		if (!hasAnyMulticollidable) return null
+		val candidates = multicollidableByWorld[world] ?: return null
+		if (candidates.isEmpty()) return null
+		val hostBB = host.boundingBox(host.collisionBorderSize)
+		for (ent in candidates) {
+			if (ent is EntityFloatingIsland && !ent.isDead && ent.boundingBox(ent.collisionBorderSize).intersectsWith(hostBB)) {
+				return ent
+			}
+		}
+		return null
+	}
+	
 	@JvmStatic
 	@Hook(injectOnExit = true, returnCondition = ALWAYS)
 	fun getPathEntityToEntity(world: World, host: Entity, target: Entity, pathSearchRange: Float, canPassOpenWoodenDoors: Boolean, canPassClosedWoodenDoors: Boolean, avoidsWater: Boolean, canSwim: Boolean, @ReturnValue result: PathEntity?): PathEntity? {
 		if (result != null) return result
 		if (!AlfheimConfigHandler.floatingIslandPathfinder) return null
 		
-		host.stepHeight = host.entityData.getFloat("${ModInfo.MODID}.prevStepHeight")
+		host.customEntityData?.let { data ->
+			if (data.hasKey(TAG_PREV_STEP_HEIGHT)) {
+				host.stepHeight = data.getFloat(TAG_PREV_STEP_HEIGHT)
+			}
+		}
+		
+		val island = findContainingFloatingIsland(world, host) ?: return null
 		
 		world.theProfiler.startSection("pathfind_alfheim_floatingisland")
-		
-		val island = world.loadedEntityList
-			.filterIsInstance<EntityFloatingIsland>()
-			.firstOrNull { it.boundingBox(it.collisionBorderSize).intersectsWith(host.boundingBox(host.collisionBorderSize)) }
-		    ?: return null
-		
 		val pathentity = FloatingIslandPathfinder(island, canPassOpenWoodenDoors, canPassClosedWoodenDoors, avoidsWater).createEntityPathTo(host, target, pathSearchRange)
 		world.theProfiler.endSection()
 		
-		host.entityData.setFloat("${ModInfo.MODID}.prevStepHeight", host.stepHeight)
+		host.entityData.setFloat(TAG_PREV_STEP_HEIGHT, host.stepHeight)
 		host.stepHeight = 1f
 		
 		return pathentity
@@ -1919,19 +1971,19 @@ object AlfheimHookHandler {
 		if (result != null) return result
 		if (!AlfheimConfigHandler.floatingIslandPathfinder) return null
 		
-		host.stepHeight = host.entityData.getFloat("${ModInfo.MODID}.prevStepHeight")
+		host.customEntityData?.let { data ->
+			if (data.hasKey(TAG_PREV_STEP_HEIGHT)) {
+				host.stepHeight = data.getFloat(TAG_PREV_STEP_HEIGHT)
+			}
+		}
+		
+		val island = findContainingFloatingIsland(world, host) ?: return null
 		
 		world.theProfiler.startSection("pathfind_alfheim_floatingisland")
-		
-		val island = world.loadedEntityList
-		    .filterIsInstance<EntityFloatingIsland>()
-		    .firstOrNull { it.boundingBox(it.collisionBorderSize).intersectsWith(host.boundingBox(host.collisionBorderSize)) }
-			?: return null
-		
 		val pathentity = FloatingIslandPathfinder(island, canPassOpenWoodenDoors, canPassClosedWoodenDoors, avoidsWater).createEntityPathTo(host, x, y, z, pathSearchRange)
 		world.theProfiler.endSection()
 		
-		host.entityData.setFloat("${ModInfo.MODID}.prevStepHeight", host.stepHeight)
+		host.entityData.setFloat(TAG_PREV_STEP_HEIGHT, host.stepHeight)
 		host.stepHeight = 1f
 		
 		return pathentity
@@ -2171,7 +2223,7 @@ object AlfheimHookHandler {
 	@JvmStatic
 	@Hook(isMandatory = false)
 	fun updateAITick(ocelot: EntityOcelot) {
-		if (!ocelot.entityData.getBoolean(TAG_OIIA) || !ensureData(ocelot)) return
+		if (ocelot.customEntityData?.getBoolean(TAG_OIIA) != true || !ensureData(ocelot)) return
 		
 		ocelot.dataWatcher.updateObject(oiiaId, 1)
 		ocelot.dataWatcher.setObjectWatched(oiiaId)
@@ -2202,11 +2254,13 @@ object AlfheimHookHandler {
 	@Hook(isMandatory = false, targetMethod = "render")
 	fun preRender(model: ModelOcelot, ocelot: Entity, f1: Float, f2: Float, f3: Float, f4: Float, f5: Float, f6: Float) {
 		if (oiiaTest(ocelot, model)) {
-			ocelot.entityData.setBoolean(TAG_OIIAS, false)
+			ocelot.customEntityData?.let { data ->
+				if (data.getBoolean(TAG_OIIAS)) data.setBoolean(TAG_OIIAS, false)
+			}
 			return
 		}
 		
-		if (!ocelot.entityData.getBoolean(TAG_OIIAS)) {
+		if (ocelot.customEntityData?.getBoolean(TAG_OIIAS) != true) {
 			ocelot.entityData.setBoolean(TAG_OIIAS, true)
 			ocelot.worldObj.playSound(ocelot.posX, ocelot.posY, ocelot.posZ, "${ModInfo.MODID}:oiia", 1f, 1f, false)
 		}
@@ -2303,12 +2357,12 @@ object AlfheimHookHandler {
 	
 	const val TAG_AGE_LOCK = "${ModInfo.MODID}:ageLock"
 	var EntityAgeable.ageLocked
-		get() = entityData.getBoolean(TAG_AGE_LOCK)
+		get() = customEntityData?.getBoolean(TAG_AGE_LOCK) == true
 		set(value) = entityData.setBoolean(TAG_AGE_LOCK, value)
 	
 	const val TAG_AGE_LOCK_VALUE = "${ModInfo.MODID}:ageLockValue"
 	var EntityAgeable.ageLockedValue
-		get() = entityData.getInteger(TAG_AGE_LOCK_VALUE)
+		get() = customEntityData?.getInteger(TAG_AGE_LOCK_VALUE) ?: 0
 		set(value) = entityData.setInteger(TAG_AGE_LOCK_VALUE, value)
 	
 	@JvmStatic
